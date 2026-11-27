@@ -1,13 +1,12 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111a1e">
   <title>SkyWise — your day, in detail</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://api.open-meteo.com">
   <link rel="preconnect" href="https://air-quality-api.open-meteo.com">
   <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
@@ -232,21 +231,21 @@
   <main class="shell">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"></path><circle cx="12" cy="12" r="4"></circle></svg></span>
         SkyWise
       </div>
       <div class="top-actions">
         <form class="search" id="search-form" role="search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
           <input id="city-search" type="search" placeholder="Search a city…" autocomplete="off" aria-label="Search a city">
-          <div class="suggestions" id="suggestions" hidden></div>
+          <div class="suggestions" id="suggestions" hidden=""></div>
         </form>
         <button class="location-button" id="locate-button" type="button" aria-label="Use my current location">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.03a1.7 1.7 0 0 0-1.82.25l-.07.05h-3.4l-.05-.08a1.7 1.7 0 0 0-1.58-.86l-.1.01-1.7-2.94.06-.07A1.7 1.7 0 0 0 9.7 14.5l-.01-.1v-3.4l.08-.05a1.7 1.7 0 0 0 .86-1.58l-.01-.1 2.94-1.7.07.06a1.7 1.7 0 0 0 1.81.25l.09-.03 1.7 2.94-.06.07A1.7 1.7 0 0 0 17.5 12l.01.1v3.4z" transform="translate(-2 -2) scale(1.17)"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.03a1.7 1.7 0 0 0-1.82.25l-.07.05h-3.4l-.05-.08a1.7 1.7 0 0 0-1.58-.86l-.1.01-1.7-2.94.06-.07A1.7 1.7 0 0 0 9.7 14.5l-.01-.1v-3.4l.08-.05a1.7 1.7 0 0 0 .86-1.58l-.01-.1 2.94-1.7.07.06a1.7 1.7 0 0 0 1.81.25l.09-.03 1.7 2.94-.06.07A1.7 1.7 0 0 0 17.5 12l.01.1v3.4z" transform="translate(-2 -2) scale(1.17)"></path></svg>
           <span>Use my location</span>
         </button>
-        <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh weather" title="Refresh weather">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4.7 9a8 8 0 0 1 13.2-2L20 12M4 17v-5h5"/><path d="M19.3 15a8 8 0 0 1-13.2 2L4 12"/></svg>
+        <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh weather" title="Refresh weather" disabled="">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"></path><path d="M4.7 9a8 8 0 0 1 13.2-2L20 12M4 17v-5h5"></path><path d="M19.3 15a8 8 0 0 1-13.2 2L4 12"></path></svg>
         </button>
       </div>
     </header>
@@ -254,23 +253,23 @@
     <section class="hero" id="weather-hero" data-sky="day" aria-live="polite">
       <div class="sky-scene" aria-hidden="true">
         <svg class="scene-stars" viewBox="0 0 1200 280" preserveAspectRatio="none">
-          <circle cx="92" cy="51" r="1.5"/><circle cx="198" cy="103" r="1.2"/><circle cx="310" cy="37" r="1.7"/>
-          <circle cx="428" cy="83" r="1.2"/><circle cx="536" cy="31" r="1.3"/><circle cx="652" cy="91" r="1.6"/>
-          <circle cx="760" cy="49" r="1.1"/><circle cx="870" cy="106" r="1.5"/><circle cx="980" cy="42" r="1.3"/>
-          <circle cx="1095" cy="81" r="1.7"/><circle cx="1160" cy="34" r="1.1"/>
+          <circle cx="92" cy="51" r="1.5"></circle><circle cx="198" cy="103" r="1.2"></circle><circle cx="310" cy="37" r="1.7"></circle>
+          <circle cx="428" cy="83" r="1.2"></circle><circle cx="536" cy="31" r="1.3"></circle><circle cx="652" cy="91" r="1.6"></circle>
+          <circle cx="760" cy="49" r="1.1"></circle><circle cx="870" cy="106" r="1.5"></circle><circle cx="980" cy="42" r="1.3"></circle>
+          <circle cx="1095" cy="81" r="1.7"></circle><circle cx="1160" cy="34" r="1.1"></circle>
         </svg>
         <div class="scene-sun"></div>
-        <svg class="scene-moon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M29.2 18.1A13 13 0 0 1 13.9 2.8 13.6 13.6 0 1 0 29.2 18.1Z"/></svg>
-        <svg class="scene-cloud scene-cloud--high" viewBox="0 0 220 100" aria-hidden="true"><path d="M41 78a25 25 0 0 1 2-50 37 37 0 0 1 70-6 28 28 0 0 1 48 19 19 19 0 1 1 1 37H43z"/></svg>
-        <svg class="scene-cloud scene-cloud--low" viewBox="0 0 220 100" aria-hidden="true"><path d="M30 78a22 22 0 0 1 2-44 34 34 0 0 1 64-7 26 26 0 0 1 45 18 17 17 0 1 1 1 33H32z"/></svg>
-        <svg class="scene-cloud scene-cloud--mid" viewBox="0 0 220 100" aria-hidden="true"><path d="M26 78a21 21 0 0 1 2-42 33 33 0 0 1 62-7 25 25 0 0 1 44 17 17 17 0 1 1 1 32H28z"/></svg>
+        <svg class="scene-moon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M29.2 18.1A13 13 0 0 1 13.9 2.8 13.6 13.6 0 1 0 29.2 18.1Z"></path></svg>
+        <svg class="scene-cloud scene-cloud--high" viewBox="0 0 220 100" aria-hidden="true"><path d="M41 78a25 25 0 0 1 2-50 37 37 0 0 1 70-6 28 28 0 0 1 48 19 19 19 0 1 1 1 37H43z"></path></svg>
+        <svg class="scene-cloud scene-cloud--low" viewBox="0 0 220 100" aria-hidden="true"><path d="M30 78a22 22 0 0 1 2-44 34 34 0 0 1 64-7 26 26 0 0 1 45 18 17 17 0 1 1 1 33H32z"></path></svg>
+        <svg class="scene-cloud scene-cloud--mid" viewBox="0 0 220 100" aria-hidden="true"><path d="M26 78a21 21 0 0 1 2-42 33 33 0 0 1 62-7 25 25 0 0 1 44 17 17 17 0 1 1 1 32H28z"></path></svg>
         <div class="scene-rain"></div>
         <div class="scene-snow"></div>
         <div class="scene-fog"></div>
         <div class="scene-flash"></div>
         <svg class="scene-ground" viewBox="0 0 1200 90" preserveAspectRatio="none">
-          <path d="M0 58C120 36 208 51 310 58S500 68 640 43s213 21 330 2 157-8 230-24v69H0Z"/>
-          <path d="M0 73c122-20 236 4 354 2s228-25 338-8 192 16 293-1 145-2 215-16v40H0Z" opacity=".55"/>
+          <path d="M0 58C120 36 208 51 310 58S500 68 640 43s213 21 330 2 157-8 230-24v69H0Z"></path>
+          <path d="M0 73c122-20 236 4 354 2s228-25 338-8 192 16 293-1 145-2 215-16v40H0Z" opacity=".55"></path>
         </svg>
       </div>
       <div>
@@ -310,27 +309,27 @@
           <div class="section-heading"><h2 id="details-title">Weather details</h2></div>
           <div class="details-grid">
             <article class="card detail-card">
-              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12m0 0a4 4 0 1 0 4 4 4 4 0 0 0-4-4z"/><path d="M8 7h2m-2 4h2"/></svg>Feels like</div>
+              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12m0 0a4 4 0 1 0 4 4 4 4 0 0 0-4-4z"></path><path d="M8 7h2m-2 4h2"></path></svg>Feels like</div>
               <div class="detail-value" id="detail-feels">--°</div><div class="detail-sub">Apparent temperature</div>
             </article>
             <article class="card detail-card">
-              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h13a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M4 16h10a3 3 0 1 1-3 3"/></svg>Wind</div>
+              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h13a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M4 16h10a3 3 0 1 1-3 3"></path></svg>Wind</div>
               <div class="detail-value" id="detail-wind">--</div><div class="detail-sub" id="wind-direction">km/h</div>
             </article>
             <article class="card detail-card">
-              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12z"/></svg>Humidity</div>
+              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12z"></path></svg>Humidity</div>
               <div class="detail-value" id="detail-humidity">--%</div><div class="detail-sub">Relative humidity</div>
             </article>
             <article class="card detail-card">
-              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 16s3-1 5 0 3 0 5 0 3 0 5 0h3M4 12h11a3 3 0 1 0-3-3"/><circle cx="6" cy="7" r="2"/></svg>UV index</div>
+              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 16s3-1 5 0 3 0 5 0 3 0 5 0h3M4 12h11a3 3 0 1 0-3-3"></path><circle cx="6" cy="7" r="2"></circle></svg>UV index</div>
               <div class="detail-value" id="detail-uv">--</div><div class="detail-sub" id="uv-note">UV forecast for today</div>
             </article>
             <article class="card detail-card">
-              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 8h14M7 4h10M7 16h10m-8 4h6"/></svg>Pressure</div>
+              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 8h14M7 4h10M7 16h10m-8 4h6"></path></svg>Pressure</div>
               <div class="detail-value" id="detail-pressure">--</div><div class="detail-sub">hPa · air pressure</div>
             </article>
             <article class="card detail-card">
-              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>Rain chance</div>
+              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>Rain chance</div>
               <div class="detail-value" id="detail-rain">--%</div><div class="detail-sub">Chance in the next 24 hours</div>
             </article>
           </div>
@@ -338,11 +337,11 @@
         <section class="card sun-card" aria-label="Sunrise and sunset">
           <div class="sun-head"><span class="sun-title">Sunrise &amp; sunset</span><span class="sun-title-note" id="daylight">Daylight --</span></div>
           <svg class="sun-svg" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="skyline" x1="0" x2="1"><stop offset="0" stop-color="#f8cf87" stop-opacity=".04"/><stop offset=".5" stop-color="#f8cf87" stop-opacity=".2"/><stop offset="1" stop-color="#94c9df" stop-opacity=".04"/></linearGradient></defs>
-            <path d="M13 82 Q160 -35 307 82" fill="none" stroke="url(#skyline)" stroke-width="2" stroke-dasharray="4 5"/>
-            <path d="M13 82 Q160 -35 307 82 L307 88 L13 88Z" fill="url(#skyline)" opacity=".32"/>
-            <circle id="sun-dot" cx="160" cy="27" r="8" fill="#f8cf87" stroke="#f8cf87" stroke-opacity=".22" stroke-width="8"/>
-            <path d="M13 84h294" stroke="#6b797c" stroke-opacity=".35" stroke-width="1"/>
+            <defs><linearGradient id="skyline" x1="0" x2="1"><stop offset="0" stop-color="#f8cf87" stop-opacity=".04"></stop><stop offset=".5" stop-color="#f8cf87" stop-opacity=".2"></stop><stop offset="1" stop-color="#94c9df" stop-opacity=".04"></stop></linearGradient></defs>
+            <path d="M13 82 Q160 -35 307 82" fill="none" stroke="url(#skyline)" stroke-width="2" stroke-dasharray="4 5"></path>
+            <path d="M13 82 Q160 -35 307 82 L307 88 L13 88Z" fill="url(#skyline)" opacity=".32"></path>
+            <circle id="sun-dot" cx="160" cy="27" r="8" fill="#f8cf87" stroke="#f8cf87" stroke-opacity=".22" stroke-width="8"></circle>
+            <path d="M13 84h294" stroke="#6b797c" stroke-opacity=".35" stroke-width="1"></path>
           </svg>
           <div class="sun-times">
             <div class="sun-time" id="sunrise">--:--<span>Sunrise</span></div>
@@ -352,7 +351,7 @@
         <section class="card aqi-card" id="aqi-card" aria-label="Air quality">
           <div class="aqi-top">
             <div>
-              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10h13a3 3 0 1 0-3-3M2 14h16a3 3 0 1 1-3 3M5 6h4"/></svg>Air quality</div>
+              <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10h13a3 3 0 1 0-3-3M2 14h16a3 3 0 1 1-3 3M5 6h4"></path></svg>Air quality</div>
               <div class="aqi-value"><strong id="aqi-value">--</strong><span>US AQI</span></div>
             </div>
             <span class="aqi-pill" id="aqi-label">Checking</span>
@@ -364,7 +363,7 @@
     </div>
     <footer class="footer">Weather data: Open-Meteo</footer>
   </main>
-  <div class="notice" id="notice" role="alert" hidden></div>
+  <div class="notice" id="notice" role="alert" hidden=""></div>
 
   <script>
     (() => {
@@ -481,6 +480,43 @@
         const response = await fetch(url);
         if (!response.ok) throw new Error("Weather services are temporarily unavailable. Please try again.");
         return response.json();
+      }
+      async function reverseGeocode(latitude, longitude) {
+        try {
+          const params = new URLSearchParams({
+            latitude: String(latitude),
+            longitude: String(longitude),
+            localityLanguage: "en"
+          });
+          const data = await getJson("https://api.bigdatacloud.net/data/reverse-geocode-client?" + params.toString());
+          const name = data.city || data.locality || data.principalSubdivision || "Your location";
+          const state = data.principalSubdivision || data.region || "";
+          const country = data.countryName || "";
+          return {
+            name,
+            country: [state, country].filter(Boolean).join(", ") || "Nearby forecast"
+          };
+        } catch (error) {
+          try {
+            const params = new URLSearchParams({
+              format: "jsonv2",
+              lat: String(latitude),
+              lon: String(longitude),
+              "accept-language": "en"
+            });
+            const data = await getJson("https://nominatim.openstreetmap.org/reverse?" + params.toString());
+            const address = data.address || {};
+            const name = address.city || address.town || address.village || address.municipality || address.county || "Your location";
+            const state = address.state || address.region || address.county || "";
+            const country = address.country || "";
+            return {
+              name,
+              country: [state, country].filter(Boolean).join(", ") || "Nearby forecast"
+            };
+          } catch (fallbackError) {
+            return { name: "Your location", country: "Nearby forecast" };
+          }
+        }
       }
       function aqiDescription(value) {
         if (value <= 50) return ["Good", "air quality is good"];
@@ -757,11 +793,12 @@
         button.disabled = true;
         navigator.geolocation.getCurrentPosition(async (position) => {
           try {
+            const place = await reverseGeocode(position.coords.latitude, position.coords.longitude);
             const next = {
               latitude: position.coords.latitude,
               longitude: position.coords.longitude,
-              name: "Your location",
-              country: "Nearby forecast"
+              name: place.name,
+              country: place.country
             };
             await loadWeather(next, true);
           } catch (error) {
@@ -784,5 +821,6 @@
       loadWeather(location);
     })();
   </script>
-</body>
-</html>
+
+
+</body></html>
