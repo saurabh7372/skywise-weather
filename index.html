@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0F1115">
   <title>SkyWise — weather, at a glance</title>
+  <link rel="preconnect" href="https://cdn.meteocons.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -211,6 +212,7 @@
       filter: drop-shadow(0 10px 18px rgba(255,158,44,.13));
     }
     .hero-weather-art svg { width: 53px; height: 53px; filter: drop-shadow(0 6px 8px rgba(255,209,102,.25)); }
+    .hero-weather-art .weather-icon-image { width: 74px; height: 74px; }
     .condition { margin-top: 9px; color: var(--text-primary); font-size: 12px; font-weight: 700; }
     .feels { margin-top: 4px; color: var(--text-muted); font-size: 10px; }
     .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
@@ -226,6 +228,7 @@
     .hour-point strong { order: 3; color: var(--text-primary); font-size: 11px; font-weight: 700; }
     .hour-point-icon { display: grid; width: 26px; height: 26px; place-items: center; color: #ffd166; }
     .hour-point-icon svg { width: 22px; height: 22px; filter: drop-shadow(0 3px 4px rgba(255,209,102,.23)); }
+    .hour-point-icon .weather-icon-image { width: 30px; height: 30px; }
     .hour-point time { color: var(--text-muted); font-size: 9px; white-space: nowrap; }
     .hour-point small { order: 4; color: #7fcbca; font-size: 8px; white-space: nowrap; }
     .sun-stack { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
@@ -242,6 +245,7 @@
     .tomorrow-chart polyline { fill: none; stroke: url(#tomorrow-gradient); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(46,196,182,.55)); }
     .tomorrow-icon { display: grid; width: 49px; height: 49px; place-items: center; border: 1px solid rgba(255,209,102,.14); border-radius: 17px; background: linear-gradient(145deg,rgba(255,209,102,.15),rgba(255,158,44,.04)); color: #ffd166; }
     .tomorrow-icon svg { width: 31px; height: 31px; filter: drop-shadow(0 4px 6px rgba(255,209,102,.3)); }
+    .tomorrow-icon .weather-icon-image { width: 42px; height: 42px; }
     .highlights-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
     .highlight-tile { position: relative; min-width: 0; min-height: 161px; padding: 13px; overflow: hidden; border: 1px solid rgba(255,255,255,.045); border-radius: 15px; background: var(--bg-subcard); transition: transform .22s,border-color .22s,background .22s; }
     .highlight-tile:hover, .city-tile:hover { transform: translateY(-2px); border-color: rgba(46,196,182,.27); background-color: #242a33; }
@@ -272,6 +276,8 @@
     .city-temp { display: block; margin-top: 5px; color: var(--text-primary); font-size: 18px; font-weight: 800; letter-spacing: -.05em; }
     .city-weather-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 12px; background: linear-gradient(145deg,rgba(255,209,102,.13),rgba(255,158,44,.03)); color: #ffd166; }
     .city-weather-icon svg { width: 23px; height: 23px; filter: drop-shadow(0 3px 4px rgba(255,209,102,.23)); }
+    .city-weather-icon .weather-icon-image { width: 34px; height: 34px; }
+    .weather-icon-image { display: block; object-fit: contain; }
     .recommendation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
     .recommendation.card { min-height: 82px; padding: 12px; border-radius: 14px; background: var(--bg-subcard); box-shadow: none; }
     .recommendation strong { display: block; margin-bottom: 5px; color: var(--text-primary); font-size: 10px; font-weight: 700; }
@@ -282,6 +288,7 @@
     .forecast-day { color: var(--soft); }
     .forecast-condition { display: flex; align-items: center; gap: 6px; overflow: hidden; color: var(--text-muted); text-overflow: ellipsis; white-space: nowrap; }
     .forecast-condition svg { width: 16px; height: 16px; flex: 0 0 auto; color: #ffd166; }
+    .forecast-condition .weather-icon-image { width: 20px; height: 20px; flex: 0 0 auto; }
     .forecast-rain { color: #7fcbca; font-size: 8px; }
     .forecast-temps { display: flex; justify-content: flex-end; gap: 7px; }
     .forecast-temps span:last-child { color: var(--text-muted); }
@@ -313,9 +320,6 @@
       .hero-main { grid-template-columns: minmax(0,1fr) auto minmax(90px,.5fr); gap: 10px; }
       .hero.bento-card { padding: 17px; }
       .today-week, .highlight-card, .cities-card, .recommendations, .forecast-section, .facts-section, .aqi-card { padding: 14px; }
-      .today-week-content { grid-template-columns: minmax(0,1fr); }
-      .sun-stack { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
-      .sun-mini { min-height: 52px; flex-direction: column; align-items: flex-start; justify-content: center; }
     }
     @media (max-width: 820px) {
       .app-shell { grid-template-columns: 58px minmax(0,1fr); }
@@ -364,6 +368,7 @@
       .hero-aside { grid-column: 2; grid-row: 2; }
       .hero-weather-art { width: 66px; height: 66px; border-radius: 22px; }
       .hero-weather-art svg { width: 42px; height: 42px; }
+      .hero-weather-art .weather-icon-image { width: 54px; height: 54px; }
       .condition { margin-top: 6px; font-size: 10px; }
       .feels { font-size: 8px; }
       .today-week, .highlight-card, .cities-card, .recommendations, .forecast-section, .facts-section, .aqi-card { padding: 13px; border-radius: 17px; }
@@ -387,6 +392,7 @@
       .tomorrow-chart { height: 43px; }
       .tomorrow-icon { width: 39px; height: 39px; border-radius: 13px; }
       .tomorrow-icon svg { width: 25px; height: 25px; }
+      .tomorrow-icon .weather-icon-image { width: 34px; height: 34px; }
       .highlights-grid { gap: 8px; }
       .highlight-tile { min-height: 145px; padding: 11px; border-radius: 13px; }
       .highlight-label { font-size: 9px; }
@@ -403,8 +409,42 @@
       .forecast-row { grid-template-columns: .72fr 1.2fr .55fr .65fr; gap: 4px; padding: 0 5px; font-size: 8px; }
       .forecast-condition { gap: 4px; font-size: 8px; }
       .forecast-condition svg { width: 13px; height: 13px; }
+      .forecast-condition .weather-icon-image { width: 15px; height: 15px; }
       .forecast-rain { font-size: 7px; }
       .forecast-temps { gap: 4px; }
+    }
+    @media (min-width: 1024px) {
+      .dashboard-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+      .today-week-content { grid-template-columns: minmax(0,7fr) minmax(112px,3fr); }
+      .sun-stack { display: flex; }
+      .sun-mini { min-height: 43px; flex-direction: row; align-items: center; }
+    }
+    @media (max-width: 768px) {
+      .app-shell { grid-template-columns: minmax(0,1fr); }
+      .sidebar {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 20;
+        width: 100%;
+        height: calc(62px + env(safe-area-inset-bottom));
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
+        border: 0;
+        border-top: 1px solid var(--border);
+        background: rgba(15,17,21,.96);
+        backdrop-filter: blur(16px);
+      }
+      .sidebar-brand, .nav-link, .sidebar-action { width: 40px; height: 40px; }
+      .side-nav, .sidebar-bottom { flex-direction: row; align-items: center; gap: clamp(4px,2vw,10px); }
+      .side-nav { flex: 1; justify-content: space-evenly; }
+      .sidebar-bottom { margin: 0; }
+      .workspace { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+      .dashboard-grid { grid-template-columns: minmax(0,1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -662,27 +702,34 @@
       const weatherCodes = {
         0: ["Clear sky", "sun"], 1: ["Mostly clear", "sun-cloud"], 2: ["Partly cloudy", "sun-cloud"],
         3: ["Overcast", "cloud"], 45: ["Haze / fog", "fog"], 48: ["Icy fog", "fog"],
-        51: ["Light drizzle", "rain"], 53: ["Drizzle", "rain"], 55: ["Steady drizzle", "rain"],
-        56: ["Freezing drizzle", "rain"], 57: ["Freezing drizzle", "rain"],
+        51: ["Light drizzle", "drizzle"], 53: ["Drizzle", "drizzle"], 55: ["Steady drizzle", "drizzle"],
+        56: ["Freezing drizzle", "sleet"], 57: ["Freezing drizzle", "sleet"],
         61: ["Light rain", "rain"], 63: ["Rain", "rain"], 65: ["Heavy rain", "rain"],
-        66: ["Freezing rain", "rain"], 67: ["Freezing rain", "rain"],
+        66: ["Freezing rain", "sleet"], 67: ["Freezing rain", "sleet"],
         71: ["Light snow", "snow"], 73: ["Snow", "snow"], 75: ["Heavy snow", "snow"], 77: ["Snow grains", "snow"],
         80: ["Passing showers", "rain"], 81: ["Rain showers", "rain"], 82: ["Heavy showers", "rain"],
         85: ["Snow showers", "snow"], 86: ["Heavy snow showers", "snow"],
         95: ["Thunderstorms", "storm"], 96: ["Thunder & hail", "storm"], 99: ["Thunder & hail", "storm"]
       };
-      const icons = {
-        sun: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="16" cy="16" r="5"/><path d="M16 3v4m0 18v4M3 16h4m18 0h4M6.8 6.8l2.8 2.8m12.8 12.8 2.8 2.8m0-18.4-2.8 2.8M9.6 22.4l-2.8 2.8"/></svg>',
-        moon: '<svg viewBox="0 0 32 32" fill="currentColor"><path d="M29.2 18.1A13 13 0 0 1 13.9 2.8 13.6 13.6 0 1 0 29.2 18.1Z"/></svg>',
-        "sun-cloud": '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="10" r="4"/><path d="M20 2v2m8 6h-2m-1.7-5.7-1.4 1.4M4 21a6 6 0 0 1 5-5.9 8 8 0 0 1 15 2.4A4 4 0 1 1 23 25H9a4 4 0 0 1-5-4z"/></svg>',
-        "moon-cloud": '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 13A9 9 0 0 1 13 2a9 9 0 1 0 11 11z"/><path d="M4 24a5 5 0 0 1 4.2-5 7 7 0 0 1 13.2 2.1A3.5 3.5 0 1 1 21 28H8a4 4 0 0 1-4-4z"/></svg>',
-        cloud: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24a6 6 0 0 1 1.2-11.9 9 9 0 0 1 17.1 3.2A5 5 0 0 1 24 25H8"/></svg>',
-        fog: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 14a6 6 0 0 1 1.2-11.9A9 9 0 0 1 26 5m-23 15h25M6 25h18M10 30h12"/></svg>',
-        rain: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a6 6 0 0 1 1.2-11.9 9 9 0 0 1 17.1 3.2A5 5 0 0 1 24 20H8m2 5-1 3m8-3-1 3m8-3-1 3"/></svg>',
-        snow: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 17a6 6 0 0 1 1.2-11.9 9 9 0 0 1 17.1 3.2A5 5 0 0 1 24 18H8m2 5h.01M17 25h.01M23 23h.01M16 29h.01"/></svg>',
-        storm: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a6 6 0 0 1 1.2-11.9 9 9 0 0 1 17.1 3.2A5 5 0 0 1 24 19H8m9 2-4 6h4l-1 4 5-7h-4l2-3"/></svg>',
-        drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12z"/></svg>'
+      const weatherIconFiles = {
+        sun: "clear-day.svg",
+        moon: "clear-night.svg",
+        "sun-cloud": "partly-cloudy-day.svg",
+        "moon-cloud": "partly-cloudy-night.svg",
+        cloud: "overcast.svg",
+        fog: "fog.svg",
+        drizzle: "drizzle.svg",
+        rain: "rain.svg",
+        sleet: "sleet.svg",
+        snow: "snow.svg",
+        storm: "thunderstorms-day-rain.svg",
+        "storm-night": "thunderstorms-night-rain.svg"
       };
+      const weatherIconBase = "https://cdn.meteocons.com/3.0.0-next.10/svg/fill/";
+      function weatherIconMarkup(icon) {
+        const file = weatherIconFiles[icon] || weatherIconFiles.cloud;
+        return '<img class="weather-icon-image" src="' + weatherIconBase + file + '" alt="" loading="lazy" decoding="async">';
+      }
 
       const otherCities = [
         { id: "kolkata", name: "Kolkata", latitude: 22.5726, longitude: 88.3639, country: "India" },
@@ -704,7 +751,8 @@
       }
       function weatherIcon(code, isDay) {
         const [label, icon] = weatherInfo(code);
-        if (isDay || icon === "rain" || icon === "snow" || icon === "fog" || icon === "storm") return [label, icon];
+        if (icon === "storm") return [label, isDay ? "storm" : "storm-night"];
+        if (isDay || icon === "rain" || icon === "drizzle" || icon === "sleet" || icon === "snow" || icon === "fog") return [label, icon];
         if (icon === "sun") return [label, "moon"];
         if (icon === "sun-cloud") return [label, "moon-cloud"];
         return [label, icon];
@@ -893,7 +941,7 @@
           : "--°";
         const [condition, icon] = weatherIcon(current.weather_code, Number(current.is_day) === 1);
         $("#other-" + city.id + "-condition").textContent = condition;
-        $("#other-" + city.id + "-icon").innerHTML = icons[icon];
+        $("#other-" + city.id + "-icon").innerHTML = weatherIconMarkup(icon);
         $("#other-" + city.id + "-card").title = city.name + ": " + condition;
       }
       async function loadOtherCities() {
@@ -912,7 +960,7 @@
           } catch (error) {
             $("#other-" + city.id + "-temp").textContent = "--°";
             $("#other-" + city.id + "-condition").textContent = "Unavailable";
-            $("#other-" + city.id + "-icon").innerHTML = icons.cloud;
+            $("#other-" + city.id + "-icon").innerHTML = weatherIconMarkup("cloud");
             $("#other-" + city.id + "-card").title = city.name + " weather unavailable: " + error.message;
           }
         }));
@@ -1091,7 +1139,7 @@
         $("#city-name").textContent = location.name;
         $("#hero-day").textContent = localTime(current.time, { weekday: "long", timeZone: weather.timezone });
         $("#date-line").textContent = localDate + " · " + weatherOutlook(current, hourly, weather.timezone);
-        $("#hero-icon").innerHTML = icons[icon];
+        $("#hero-icon").innerHTML = weatherIconMarkup(icon);
         $("#condition").textContent = description;
         $("#temperature").innerHTML = safeNumber(temperatureValue(current.temperature_2m)) + "<sup>°" + temperatureUnit + "</sup>";
         $("#hero-high").textContent = formatTemperature(daily.temperature_2m_max[todayIndex]);
@@ -1175,7 +1223,7 @@
         $("#hourly-note").textContent = "Next 24 hours · swipe to explore";
         $("#hourly-list").innerHTML = '<div class="hourly-labels">' + points.map((point) =>
           '<article class="hour-point" aria-label="' + point.time + ': ' + point.label + ', ' + safeNumber(temperatureValue(point.temperature)) + ' degrees ' + temperatureUnit + ', ' + safeNumber(point.rain) + '% chance of rain">' +
-            '<time>' + point.time + '</time><span class="hour-point-icon" aria-hidden="true">' + icons[point.icon] + '</span>' +
+            '<time>' + point.time + '</time><span class="hour-point-icon" aria-hidden="true">' + weatherIconMarkup(point.icon) + '</span>' +
             '<strong>' + safeNumber(temperatureValue(point.temperature)) + '°' + temperatureUnit + '</strong><small>' + safeNumber(point.rain) + '% rain</small></article>'
         ).join("") + '</div>';
       }
@@ -1186,7 +1234,7 @@
         const [condition, icon] = weatherInfo(daily.weather_code[tomorrowIndex]);
         $("#tomorrow-condition").textContent = condition;
         $("#tomorrow-temp").textContent = formatTemperature(daily.temperature_2m_max[tomorrowIndex]);
-        $("#tomorrow-icon").innerHTML = icons[icon];
+        $("#tomorrow-icon").innerHTML = weatherIconMarkup(icon);
 
         const temperatures = hourly.time.reduce((values, time, index) => {
           if (time.slice(0, 10) === tomorrowDate && Number.isFinite(hourly.temperature_2m[index])) {
@@ -1249,7 +1297,7 @@
         $("#forecast-list").innerHTML = daily.time.slice(0, 7).map((date, index) => {
           const [label, icon] = weatherInfo(daily.weather_code[index]);
           return '<div class="forecast-row"><span class="forecast-day">' + dayName(date, index) + '</span>' +
-            '<span class="forecast-condition">' + icons[icon] + label + '</span>' +
+            '<span class="forecast-condition">' + weatherIconMarkup(icon) + label + '</span>' +
             '<span class="forecast-rain">' + safeNumber(daily.precipitation_probability_max[index]) + '% rain</span>' +
             '<span class="forecast-temps"><span>' + safeNumber(temperatureValue(daily.temperature_2m_max[index])) + '°</span><span>' + safeNumber(temperatureValue(daily.temperature_2m_min[index])) + '°</span></span></div>';
         }).join("");
