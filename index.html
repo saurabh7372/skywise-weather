@@ -135,7 +135,7 @@
     .icon-button:hover, .location-button:hover, .profile-button:hover { transform: translateY(-1px); border-color: #3a404d; background: #20242d; }
     .icon-button svg, .location-button svg, .profile-button svg { width: 18px; height: 18px; }
     .icon-button { padding: 0; }
-    .location-button { font-size: 11px; white-space: nowrap; }
+    .location-button { width: 42px; padding: 0; border-radius: 50%; }
     .location-button svg { color: var(--accent-cyan); }
     .notification-button { position: relative; width: 42px; }
     .notification-button::after { position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border: 1px solid var(--bg-card); border-radius: 50%; background: #ff9e2c; content: ""; }
@@ -341,10 +341,9 @@
       .topbar { flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
       .topbar-copy { display: none; }
       .top-actions { width: 100%; flex-wrap: wrap; gap: 6px; }
-      .search { width: auto; flex: 1 1 100%; }
+      .search { width: auto; min-width: 0; flex: 1 1 calc(100% - 44px); }
       .search input { height: 40px; }
       .location-button { width: 38px; min-width: 38px; height: 38px; padding: 0; }
-      .location-button span { display: none; }
       .icon-button, .notification-button, .profile-button { width: 38px; min-width: 38px; height: 38px; }
       .favorite-label { display: none; }
       .profile-button { font-size: 10px; }
@@ -461,9 +460,6 @@
         <a class="nav-link" href="#dashboard" aria-label="Dashboard" aria-current="page" title="Dashboard">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg>
         </a>
-        <button class="nav-link" id="map-button" type="button" aria-label="Map" title="Map">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></svg>
-        </button>
         <a class="nav-link" id="saved-cities-nav" href="#favorites-strip" aria-label="Saved cities" title="Saved cities">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
         </a>
@@ -490,9 +486,8 @@
             <input id="city-search" type="search" placeholder="Search city..." autocomplete="off" aria-label="Search a city">
             <div class="suggestions" id="suggestions" hidden></div>
           </form>
-          <button class="location-button" id="locate-button" type="button" aria-label="Use my current location" title="Use my location">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.03a1.7 1.7 0 0 0-1.82.25l-.07.05h-3.4l-.05-.08a1.7 1.7 0 0 0-1.58-.86l-.1.01-1.7-2.94.06-.07A1.7 1.7 0 0 0 9.7 14.5l-.01-.1v-3.4l.08-.05a1.7 1.7 0 0 0 .86-1.58l-.01-.1 2.94-1.7.07.06a1.7 1.7 0 0 0 1.81.25l.09-.03 1.7 2.94-.06.07A1.7 1.7 0 0 0 17.5 12l.01.1v3.4z" transform="translate(-2 -2) scale(1.17)"/></svg>
-            <span>My location</span>
+          <button class="location-button" id="locate-button" type="button" aria-label="Use my current location" title="Use my current location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
           </button>
           <button class="icon-button favorite-button" id="favorite-toggle" type="button" aria-pressed="false" title="Save this city to favorites">
             <span aria-hidden="true">☆</span><span class="favorite-label">Save city</span>
@@ -637,24 +632,7 @@
               <h2 id="cities-title">Other cities</h2>
               <a class="section-note" href="#forecast-title">See forecast</a>
             </header>
-            <div class="city-grid">
-              <button class="city-tile" id="other-kolkata-card" type="button" aria-label="Show Kolkata weather">
-                <span><span class="city-name">Kolkata</span><span class="city-country">India · <span id="other-kolkata-condition">Loading</span></span><span class="city-temp" id="other-kolkata-temp">--°</span></span>
-                <span class="city-weather-icon" id="other-kolkata-icon" aria-hidden="true"></span>
-              </button>
-              <button class="city-tile" id="other-delhi-card" type="button" aria-label="Show Delhi weather">
-                <span><span class="city-name">Delhi</span><span class="city-country">India · <span id="other-delhi-condition">Loading</span></span><span class="city-temp" id="other-delhi-temp">--°</span></span>
-                <span class="city-weather-icon" id="other-delhi-icon" aria-hidden="true"></span>
-              </button>
-              <button class="city-tile" id="other-mumbai-card" type="button" aria-label="Show Mumbai weather">
-                <span><span class="city-name">Mumbai</span><span class="city-country">India · <span id="other-mumbai-condition">Loading</span></span><span class="city-temp" id="other-mumbai-temp">--°</span></span>
-                <span class="city-weather-icon" id="other-mumbai-icon" aria-hidden="true"></span>
-              </button>
-              <button class="city-tile" id="other-bengaluru-card" type="button" aria-label="Show Bengaluru weather">
-                <span><span class="city-name">Bengaluru</span><span class="city-country">India · <span id="other-bengaluru-condition">Loading</span></span><span class="city-temp" id="other-bengaluru-temp">--°</span></span>
-                <span class="city-weather-icon" id="other-bengaluru-icon" aria-hidden="true"></span>
-              </button>
-            </div>
+            <div class="city-grid" id="other-cities-grid"></div>
           </section>
 
           <section class="bento-card recommendations" aria-labelledby="recommendations-title">
@@ -731,11 +709,11 @@
         return '<img class="weather-icon-image" src="' + weatherIconBase + file + '" alt="" loading="lazy" decoding="async">';
       }
 
-      const otherCities = [
-        { id: "kolkata", name: "Kolkata", latitude: 22.5726, longitude: 88.3639, country: "India" },
-        { id: "delhi", name: "Delhi", latitude: 28.6139, longitude: 77.209, country: "India" },
-        { id: "mumbai", name: "Mumbai", latitude: 19.076, longitude: 72.8777, country: "India" },
-        { id: "bengaluru", name: "Bengaluru", latitude: 12.9716, longitude: 77.5946, country: "India" }
+      const defaultCities = [
+        { name: "Kolkata", latitude: 22.5726, longitude: 88.3639, country: "India" },
+        { name: "Delhi", latitude: 28.6139, longitude: 77.209, country: "India" },
+        { name: "Mumbai", latitude: 19.076, longitude: 72.8777, country: "India" },
+        { name: "Bengaluru", latitude: 12.9716, longitude: 77.5946, country: "India" }
       ];
       let location = { latitude: 28.6139, longitude: 77.209, name: "New Delhi", country: "India" };
       let activeRequest = 0;
@@ -744,7 +722,14 @@
       let temperatureUnit = "C";
       let latestWeather = null;
       let latestAir = null;
-      const otherCityWeather = Object.create(null);
+      const otherCityWeather = new Map();
+
+      function displayedCities() {
+        return favorites.length ? favorites : defaultCities;
+      }
+      function cityWeatherKey(city) {
+        return city.latitude + "," + city.longitude;
+      }
 
       function weatherInfo(code) {
         return weatherCodes[code] || ["Weather changing", "cloud"];
@@ -897,7 +882,7 @@
             favorites.splice(index, 1);
             savePreferences();
             renderFavorites();
-            updateFavoriteButton();
+            loadOtherCities();
           });
           chip.append(select, remove);
           list.append(chip);
@@ -916,6 +901,7 @@
         }
         savePreferences();
         renderFavorites();
+        loadOtherCities();
       }
       function setTemperatureUnit(unit) {
         if (unit !== "C" && unit !== "F") return;
@@ -923,8 +909,10 @@
         updateUnitButtons();
         savePreferences();
         if (latestWeather) renderWeather(latestWeather, latestAir);
-        otherCities.forEach((city) => {
-          if (otherCityWeather[city.id]) renderOtherCity(city, otherCityWeather[city.id]);
+        displayedCities().forEach((city, index) => {
+          const current = otherCityWeather.get(cityWeatherKey(city));
+          const tile = $("#other-cities-grid").children[index];
+          if (current && tile) renderOtherCity(city, current, tile);
         });
       }
       function dayName(iso, index) {
@@ -935,35 +923,77 @@
       function safeNumber(value, digits = 0) {
         return Number.isFinite(value) ? Number(value).toFixed(digits) : "--";
       }
-      function renderOtherCity(city, current) {
-        $("#other-" + city.id + "-temp").textContent = Number.isFinite(current.temperature_2m)
+      function renderOtherCity(city, current, tile) {
+        const temperature = Number.isFinite(current.temperature_2m)
           ? safeNumber(temperatureValue(current.temperature_2m)) + "°" + temperatureUnit
           : "--°";
         const [condition, icon] = weatherIcon(current.weather_code, Number(current.is_day) === 1);
-        $("#other-" + city.id + "-condition").textContent = condition;
-        $("#other-" + city.id + "-icon").innerHTML = weatherIconMarkup(icon);
-        $("#other-" + city.id + "-card").title = city.name + ": " + condition;
+        tile.querySelector(".city-temp").textContent = temperature;
+        tile.querySelector(".city-condition").textContent = condition;
+        tile.querySelector(".city-weather-icon").innerHTML = weatherIconMarkup(icon);
+        tile.title = city.name + ": " + condition;
+        tile.setAttribute("aria-label", "Show " + city.name + " weather: " + condition + ", " + temperature);
       }
-      async function loadOtherCities() {
-        await Promise.all(otherCities.map(async (city) => {
-          const params = new URLSearchParams({
-            latitude: String(city.latitude),
-            longitude: String(city.longitude),
-            current: "temperature_2m,weather_code,is_day",
-            timezone: "auto"
-          });
-          try {
-            const weather = await getJson("https://api.open-meteo.com/v1/forecast?" + params.toString());
-            if (!weather.current) throw new Error("No current conditions were returned.");
-            otherCityWeather[city.id] = weather.current;
-            renderOtherCity(city, weather.current);
-          } catch (error) {
-            $("#other-" + city.id + "-temp").textContent = "--°";
-            $("#other-" + city.id + "-condition").textContent = "Unavailable";
-            $("#other-" + city.id + "-icon").innerHTML = weatherIconMarkup("cloud");
-            $("#other-" + city.id + "-card").title = city.name + " weather unavailable: " + error.message;
-          }
-        }));
+      function createOtherCityTile(city) {
+        const tile = document.createElement("button");
+        tile.className = "city-tile";
+        tile.type = "button";
+        tile.setAttribute("aria-label", "Show " + city.name + " weather");
+
+        const details = document.createElement("span");
+        const name = document.createElement("span");
+        name.className = "city-name";
+        name.textContent = city.name;
+        const country = document.createElement("span");
+        country.className = "city-country";
+        country.textContent = [city.admin1, city.country].filter(Boolean).join(" · ");
+        const condition = document.createElement("span");
+        condition.className = "city-condition";
+        condition.textContent = "Loading";
+        if (country.textContent) country.append(document.createTextNode(" · "));
+        country.append(condition);
+        const temperature = document.createElement("span");
+        temperature.className = "city-temp";
+        temperature.textContent = "--°";
+        details.append(name, country, temperature);
+
+        const icon = document.createElement("span");
+        icon.className = "city-weather-icon";
+        icon.setAttribute("aria-hidden", "true");
+        tile.append(details, icon);
+        tile.addEventListener("click", () => loadWeather(city, true));
+        return tile;
+      }
+      async function loadOtherCity(city, tile) {
+        const params = new URLSearchParams({
+          latitude: String(city.latitude),
+          longitude: String(city.longitude),
+          current: "temperature_2m,weather_code,is_day",
+          timezone: "auto"
+        });
+        try {
+          const weather = await getJson("https://api.open-meteo.com/v1/forecast?" + params.toString());
+          if (!weather.current) throw new Error("No current conditions were returned.");
+          otherCityWeather.set(cityWeatherKey(city), weather.current);
+          if (tile.isConnected) renderOtherCity(city, weather.current, tile);
+        } catch (error) {
+          if (!tile.isConnected) return;
+          tile.querySelector(".city-temp").textContent = "--°";
+          tile.querySelector(".city-condition").textContent = "Unavailable";
+          tile.querySelector(".city-weather-icon").innerHTML = weatherIconMarkup("cloud");
+          tile.title = city.name + " weather unavailable: " + error.message;
+        }
+      }
+      function loadOtherCities() {
+        const grid = $("#other-cities-grid");
+        grid.replaceChildren();
+        displayedCities().forEach((city) => {
+          const tile = createOtherCityTile(city);
+          grid.append(tile);
+          const current = otherCityWeather.get(cityWeatherKey(city));
+          if (current) renderOtherCity(city, current, tile);
+          else loadOtherCity(city, tile);
+        });
       }
       function showNotice(message, retry) {
         const notice = $("#notice");
@@ -1503,7 +1533,6 @@
       $("#unit-f").addEventListener("click", () => setTemperatureUnit("F"));
       $("#favorite-toggle").addEventListener("click", addCurrentFavorite);
       $("#refresh-button").addEventListener("click", () => loadWeather(location));
-      $("#map-button").addEventListener("click", () => showNotice("Map view isn't available yet. Use city search or your current location for a live forecast."));
       $("#theme-button").addEventListener("click", () => showNotice("Dark mode is enabled."));
       $("#saved-cities-nav").addEventListener("click", (event) => {
         if (!favorites.length) {
@@ -1520,10 +1549,6 @@
           showNotice("No weather alerts are available right now.");
         }
       });
-      otherCities.forEach((city) => {
-        $("#other-" + city.id + "-card").addEventListener("click", () => loadWeather(city, true));
-      });
-
       loadPreferences();
       updateUnitButtons();
       renderFavorites();
