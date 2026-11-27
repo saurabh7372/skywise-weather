@@ -244,13 +244,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.03a1.7 1.7 0 0 0-1.82.25l-.07.05h-3.4l-.05-.08a1.7 1.7 0 0 0-1.58-.86l-.1.01-1.7-2.94.06-.07A1.7 1.7 0 0 0 9.7 14.5l-.01-.1v-3.4l.08-.05a1.7 1.7 0 0 0 .86-1.58l-.01-.1 2.94-1.7.07.06a1.7 1.7 0 0 0 1.81.25l.09-.03 1.7 2.94-.06.07A1.7 1.7 0 0 0 17.5 12l.01.1v3.4z" transform="translate(-2 -2) scale(1.17)"></path></svg>
           <span>Use my location</span>
         </button>
-        <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh weather" title="Refresh weather" disabled="">
+        <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh weather" title="Refresh weather">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"></path><path d="M4.7 9a8 8 0 0 1 13.2-2L20 12M4 17v-5h5"></path><path d="M19.3 15a8 8 0 0 1-13.2 2L4 12"></path></svg>
         </button>
       </div>
     </header>
 
-    <section class="hero" id="weather-hero" data-sky="day" aria-live="polite">
+    <section class="hero" id="weather-hero" data-sky="night" aria-live="polite">
       <div class="sky-scene" aria-hidden="true">
         <svg class="scene-stars" viewBox="0 0 1200 280" preserveAspectRatio="none">
           <circle cx="92" cy="51" r="1.5"></circle><circle cx="198" cy="103" r="1.2"></circle><circle cx="310" cy="37" r="1.7"></circle>
@@ -273,18 +273,18 @@
         </svg>
       </div>
       <div>
-        <div class="eyebrow" id="eyebrow">Right now</div>
-        <h1 id="city-name">Finding your forecast</h1>
-        <p class="date-line" id="date-line">Current conditions and local forecast</p>
+        <div class="eyebrow" id="eyebrow">Right now · India</div>
+        <h1 id="city-name">New Delhi</h1>
+        <p class="date-line" id="date-line">Saturday, November 28 · Clear skies and a cool evening ahead.</p>
         <div class="summary">
-          <div class="weather-symbol" id="hero-icon"></div>
+          <div class="weather-symbol" id="hero-icon"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M29.2 18.1A13 13 0 0 1 13.9 2.8 13.6 13.6 0 1 0 29.2 18.1Z"></path></svg></div>
           <div>
-            <div class="condition" id="condition">Loading the sky…</div>
-            <div class="feels" id="feels">Getting the latest conditions</div>
+            <div class="condition" id="condition">Clear sky</div>
+            <div class="feels" id="feels">Feels like 15° · Tonight</div>
           </div>
         </div>
       </div>
-      <div class="temperature" id="temperature" aria-label="Current temperature">--<sup>°C</sup></div>
+      <div class="temperature" id="temperature" aria-label="Current temperature">15<sup>°C</sup></div>
     </section>
 
     <section aria-labelledby="hourly-title">
@@ -292,7 +292,7 @@
         <h2 id="hourly-title">The next few hours</h2>
         <span class="section-note" id="hourly-note">Next 8 hours · local time</span>
       </div>
-      <div class="card hourly" id="hourly-list" aria-live="polite"></div>
+      <div class="card hourly" id="hourly-list" aria-live="polite"><svg class="hourly-plot" viewBox="0 0 800 112" preserveAspectRatio="none" role="img" aria-label="Hourly temperature trend. Now: 15 degrees, 0% rain; 10 PM: 14 degrees, 0% rain; 11 PM: 14 degrees, 0% rain; 12 AM: 14 degrees, 0% rain; 1 AM: 14 degrees, 0% rain; 2 AM: 16 degrees, 0% rain; 3 AM: 18 degrees, 0% rain; 4 AM: 21 degrees, 0% rain"><defs><linearGradient id="hourly-stroke" x1="0" x2="1"><stop offset="0" stop-color="#d8b676"></stop><stop offset=".48" stop-color="#b4d2bc"></stop><stop offset="1" stop-color="#8ecce0"></stop></linearGradient><linearGradient id="hourly-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7efcf" stop-opacity=".2"></stop><stop offset="1" stop-color="#b7efcf" stop-opacity="0"></stop></linearGradient></defs><path class="hourly-gridline" d="M24 38H776 M24 70H776 M24 102H776"></path><path class="hourly-area" d="M 50.0 104 L 50.0,69.6 L 150.0,71.6 L 250.0,73.7 L 350.0,76.4 L 450.0,75.7 L 550.0,61.5 L 650.0,44.5 L 750.0,29.6 L 750.0 104 Z"></path><line class="hourly-stem" x1="50.0" y1="69.6" x2="50.0" y2="103"></line><circle class="hourly-dot" cx="50.0" cy="69.6" r="4.5"></circle><line class="hourly-stem" x1="150.0" y1="71.6" x2="150.0" y2="103"></line><circle class="hourly-dot" cx="150.0" cy="71.6" r="4.5"></circle><line class="hourly-stem" x1="250.0" y1="73.7" x2="250.0" y2="103"></line><circle class="hourly-dot" cx="250.0" cy="73.7" r="4.5"></circle><line class="hourly-stem" x1="350.0" y1="76.4" x2="350.0" y2="103"></line><circle class="hourly-dot" cx="350.0" cy="76.4" r="4.5"></circle><line class="hourly-stem" x1="450.0" y1="75.7" x2="450.0" y2="103"></line><circle class="hourly-dot" cx="450.0" cy="75.7" r="4.5"></circle><line class="hourly-stem" x1="550.0" y1="61.5" x2="550.0" y2="103"></line><circle class="hourly-dot" cx="550.0" cy="61.5" r="4.5"></circle><line class="hourly-stem" x1="650.0" y1="44.5" x2="650.0" y2="103"></line><circle class="hourly-dot" cx="650.0" cy="44.5" r="4.5"></circle><line class="hourly-stem" x1="750.0" y1="29.6" x2="750.0" y2="103"></line><circle class="hourly-dot" cx="750.0" cy="29.6" r="4.5"></circle><polyline class="hourly-trend" points="50.0,69.6 150.0,71.6 250.0,73.7 350.0,76.4 450.0,75.7 550.0,61.5 650.0,44.5 750.0,29.6"></polyline></svg><div class="hourly-labels"><div class="hour-point" aria-label="Now: Clear sky, 15 degrees, 0% chance of rain"><strong>15°</strong><time>Now</time><small>0% rain</small></div><div class="hour-point" aria-label="10 PM: Clear sky, 14 degrees, 0% chance of rain"><strong>14°</strong><time>10 PM</time><small>0% rain</small></div><div class="hour-point" aria-label="11 PM: Clear sky, 14 degrees, 0% chance of rain"><strong>14°</strong><time>11 PM</time><small>0% rain</small></div><div class="hour-point" aria-label="12 AM: Clear sky, 14 degrees, 0% chance of rain"><strong>14°</strong><time>12 AM</time><small>0% rain</small></div><div class="hour-point" aria-label="1 AM: Clear sky, 14 degrees, 0% chance of rain"><strong>14°</strong><time>1 AM</time><small>0% rain</small></div><div class="hour-point" aria-label="2 AM: Clear sky, 16 degrees, 0% chance of rain"><strong>16°</strong><time>2 AM</time><small>0% rain</small></div><div class="hour-point" aria-label="3 AM: Clear sky, 18 degrees, 0% chance of rain"><strong>18°</strong><time>3 AM</time><small>0% rain</small></div><div class="hour-point" aria-label="4 AM: Clear sky, 21 degrees, 0% chance of rain"><strong>21°</strong><time>4 AM</time><small>0% rain</small></div></div></div>
     </section>
 
     <div class="lower-grid">
@@ -301,7 +301,7 @@
           <h2 id="forecast-title">7-day forecast</h2>
           <span class="section-note">Daily high / low</span>
         </div>
-        <div class="card forecast" id="forecast-list" aria-live="polite"></div>
+        <div class="card forecast" id="forecast-list" aria-live="polite"><div class="forecast-row"><span class="forecast-day">Today</span><span class="forecast-condition"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24a6 6 0 0 1 1.2-11.9 9 9 0 0 1 17.1 3.2A5 5 0 0 1 24 25H8"></path></svg>Overcast</span><span class="forecast-rain">0% rain</span><span class="forecast-temps"><span>24°</span><span>14°</span></span></div><div class="forecast-row"><span class="forecast-day">Tomorrow</span><span class="forecast-condition"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="16" cy="16" r="5"></circle><path d="M16 3v4m0 18v4M3 16h4m18 0h4M6.8 6.8l2.8 2.8m12.8 12.8 2.8 2.8m0-18.4-2.8 2.8M9.6 22.4l-2.8 2.8"></path></svg>Clear sky</span><span class="forecast-rain">0% rain</span><span class="forecast-temps"><span>23°</span><span>13°</span></span></div><div class="forecast-row"><span class="forecast-day">Mon</span><span class="forecast-condition"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="16" cy="16" r="5"></circle><path d="M16 3v4m0 18v4M3 16h4m18 0h4M6.8 6.8l2.8 2.8m12.8 12.8 2.8 2.8m0-18.4-2.8 2.8M9.6 22.4l-2.8 2.8"></path></svg>Clear sky</span><span class="forecast-rain">0% rain</span><span class="forecast-temps"><span>23°</span><span>13°</span></span></div><div class="forecast-row"><span class="forecast-day">Tue</span><span class="forecast-condition"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24a6 6 0 0 1 1.2-11.9 9 9 0 0 1 17.1 3.2A5 5 0 0 1 24 25H8"></path></svg>Overcast</span><span class="forecast-rain">0% rain</span><span class="forecast-temps"><span>23°</span><span>12°</span></span></div><div class="forecast-row"><span class="forecast-day">Wed</span><span class="forecast-condition"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24a6 6 0 0 1 1.2-11.9 9 9 0 0 1 17.1 3.2A5 5 0 0 1 24 25H8"></path></svg>Overcast</span><span class="forecast-rain">0% rain</span><span class="forecast-temps"><span>22°</span><span>12°</span></span></div><div class="forecast-row"><span class="forecast-day">Thu</span><span class="forecast-condition"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24a6 6 0 0 1 1.2-11.9 9 9 0 0 1 17.1 3.2A5 5 0 0 1 24 25H8"></path></svg>Overcast</span><span class="forecast-rain">0% rain</span><span class="forecast-temps"><span>22°</span><span>12°</span></span></div><div class="forecast-row"><span class="forecast-day">Fri</span><span class="forecast-condition"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24a6 6 0 0 1 1.2-11.9 9 9 0 0 1 17.1 3.2A5 5 0 0 1 24 25H8"></path></svg>Overcast</span><span class="forecast-rain">0% rain</span><span class="forecast-temps"><span>22°</span><span>11°</span></span></div></div>
       </section>
 
       <div class="side-stack">
@@ -310,53 +310,53 @@
           <div class="details-grid">
             <article class="card detail-card">
               <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12m0 0a4 4 0 1 0 4 4 4 4 0 0 0-4-4z"></path><path d="M8 7h2m-2 4h2"></path></svg>Feels like</div>
-              <div class="detail-value" id="detail-feels">--°</div><div class="detail-sub">Apparent temperature</div>
+              <div class="detail-value" id="detail-feels">15°</div><div class="detail-sub">Apparent temperature</div>
             </article>
             <article class="card detail-card">
               <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h13a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M4 16h10a3 3 0 1 1-3 3"></path></svg>Wind</div>
-              <div class="detail-value" id="detail-wind">--</div><div class="detail-sub" id="wind-direction">km/h</div>
+              <div class="detail-value" id="detail-wind">3 km/h</div><div class="detail-sub" id="wind-direction">E · 68°</div>
             </article>
             <article class="card detail-card">
               <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12z"></path></svg>Humidity</div>
-              <div class="detail-value" id="detail-humidity">--%</div><div class="detail-sub">Relative humidity</div>
+              <div class="detail-value" id="detail-humidity">80%</div><div class="detail-sub">Relative humidity</div>
             </article>
             <article class="card detail-card">
               <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 16s3-1 5 0 3 0 5 0 3 0 5 0h3M4 12h11a3 3 0 1 0-3-3"></path><circle cx="6" cy="7" r="2"></circle></svg>UV index</div>
-              <div class="detail-value" id="detail-uv">--</div><div class="detail-sub" id="uv-note">UV forecast for today</div>
+              <div class="detail-value" id="detail-uv">3.9</div><div class="detail-sub" id="uv-note">Moderate · consider sun protection</div>
             </article>
             <article class="card detail-card">
               <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 8h14M7 4h10M7 16h10m-8 4h6"></path></svg>Pressure</div>
-              <div class="detail-value" id="detail-pressure">--</div><div class="detail-sub">hPa · air pressure</div>
+              <div class="detail-value" id="detail-pressure">1020</div><div class="detail-sub">hPa · air pressure</div>
             </article>
             <article class="card detail-card">
               <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>Rain chance</div>
-              <div class="detail-value" id="detail-rain">--%</div><div class="detail-sub">Chance in the next 24 hours</div>
+              <div class="detail-value" id="detail-rain">0%</div><div class="detail-sub">Chance in the next 24 hours</div>
             </article>
           </div>
         </section>
         <section class="card sun-card" aria-label="Sunrise and sunset">
-          <div class="sun-head"><span class="sun-title">Sunrise &amp; sunset</span><span class="sun-title-note" id="daylight">Daylight --</span></div>
+          <div class="sun-head"><span class="sun-title">Sunrise &amp; sunset</span><span class="sun-title-note" id="daylight">10h 31m of daylight</span></div>
           <svg class="sun-svg" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
             <defs><linearGradient id="skyline" x1="0" x2="1"><stop offset="0" stop-color="#f8cf87" stop-opacity=".04"></stop><stop offset=".5" stop-color="#f8cf87" stop-opacity=".2"></stop><stop offset="1" stop-color="#94c9df" stop-opacity=".04"></stop></linearGradient></defs>
             <path d="M13 82 Q160 -35 307 82" fill="none" stroke="url(#skyline)" stroke-width="2" stroke-dasharray="4 5"></path>
             <path d="M13 82 Q160 -35 307 82 L307 88 L13 88Z" fill="url(#skyline)" opacity=".32"></path>
-            <circle id="sun-dot" cx="160" cy="27" r="8" fill="#f8cf87" stroke="#f8cf87" stroke-opacity=".22" stroke-width="8"></circle>
+            <circle id="sun-dot" cx="13.0" cy="82.0" r="8" fill="#f8cf87" stroke="#f8cf87" stroke-opacity=".22" stroke-width="8"></circle>
             <path d="M13 84h294" stroke="#6b797c" stroke-opacity=".35" stroke-width="1"></path>
           </svg>
           <div class="sun-times">
-            <div class="sun-time" id="sunrise">--:--<span>Sunrise</span></div>
-            <div class="sun-time" id="sunset" style="text-align:right">--:--<span>Sunset</span></div>
+            <div class="sun-time" id="sunrise">6:53 AM<span>Sunrise</span></div>
+            <div class="sun-time" id="sunset" style="text-align:right">5:24 PM<span>Sunset</span></div>
           </div>
         </section>
-        <section class="card aqi-card" id="aqi-card" aria-label="Air quality">
+        <section class="card aqi-card" id="aqi-card" aria-label="Air quality" title="US AQI 245. PM2.5: 238.4 µg/m³; PM10: 240.3 µg/m³.">
           <div class="aqi-top">
             <div>
               <div class="detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10h13a3 3 0 1 0-3-3M2 14h16a3 3 0 1 1-3 3M5 6h4"></path></svg>Air quality</div>
-              <div class="aqi-value"><strong id="aqi-value">--</strong><span>US AQI</span></div>
+              <div class="aqi-value"><strong id="aqi-value">245</strong><span>US AQI</span></div>
             </div>
-            <span class="aqi-pill" id="aqi-label">Checking</span>
+            <span class="aqi-pill" id="aqi-label">Very unhealthy</span>
           </div>
-          <div class="aqi-meter"><span id="aqi-indicator"></span></div>
+          <div class="aqi-meter"><span id="aqi-indicator" style="margin-left: 81.6667%;"></span></div>
           <div class="aqi-foot"><span>Good</span><span>Moderate</span><span>Take care</span></div>
         </section>
       </div>
@@ -489,8 +489,22 @@
             localityLanguage: "en"
           });
           const data = await getJson("https://api.bigdatacloud.net/data/reverse-geocode-client?" + params.toString());
-          const name = data.city || data.locality || data.principalSubdivision || "Your location";
-          const state = data.principalSubdivision || data.region || "";
+          const administrative = Array.isArray(data.localityInfo?.administrative)
+            ? data.localityInfo.administrative
+            : [];
+          const localityNames = administrative
+            .map((item) => item?.name)
+            .filter(Boolean);
+          const name =
+            data.locality ||
+            data.city ||
+            localityNames.find((item) => /sector|nagar|colony|vihar|lake/i.test(item)) ||
+            "Your location";
+          const state =
+            data.principalSubdivision ||
+            data.region ||
+            localityNames.find((item) => item !== name) ||
+            "";
           const country = data.countryName || "";
           return {
             name,
@@ -506,8 +520,23 @@
             });
             const data = await getJson("https://nominatim.openstreetmap.org/reverse?" + params.toString());
             const address = data.address || {};
-            const name = address.city || address.town || address.village || address.municipality || address.county || "Your location";
-            const state = address.state || address.region || address.county || "";
+            const name =
+              address.neighbourhood ||
+              address.suburb ||
+              address.city_district ||
+              address.locality ||
+              address.city ||
+              address.town ||
+              address.village ||
+              address.municipality ||
+              address.county ||
+              "Your location";
+            const state =
+              address.state ||
+              address.region ||
+              address.state_district ||
+              address.county ||
+              "";
             const country = address.country || "";
             return {
               name,
