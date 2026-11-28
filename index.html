@@ -2085,7 +2085,7 @@
       }
       async function searchPlaces(query) {
         const { name, hints } = splitPlaceQuery(query);
-        const params = new URLSearchParams({ name, count: "10", language: "en", format: "json" });
+        const params = new URLSearchParams({ name, count: "5", language: "en", format: "json" });
         const data = await getJson("https://geocoding-api.open-meteo.com/v1/search?" + params.toString());
         const results = Array.isArray(data.results) ? data.results : [];
         const validResults = results.filter((place) =>
