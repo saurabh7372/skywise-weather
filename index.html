@@ -901,7 +901,6 @@
         95: ["Thunderstorms", "storm"], 96: ["Thunder & hail", "storm"], 99: ["Thunder & hail", "storm"]
       };
       const weatherIconFiles = {
-        sun: "clear-day.svg",
         moon: "clear-night.svg",
         "sun-cloud": "partly-cloudy-day.svg",
         "moon-cloud": "partly-cloudy-night.svg",
@@ -915,7 +914,36 @@
         "storm-night": "thunderstorms-night-rain.svg"
       };
       const weatherIconBase = "https://cdn.meteocons.com/3.0.0-next.10/svg/fill/";
+      let weatherSunIconSequence = 0;
       function weatherIconMarkup(icon) {
+        if (icon === "sun") {
+          const id = "weather-sun-" + (++weatherSunIconSequence);
+          return '<svg class="weather-icon-image weather-icon-sun" viewBox="0 0 128 128" aria-hidden="true" focusable="false">' +
+            '<defs>' +
+              '<radialGradient id="' + id + '-halo">' +
+                '<stop offset="0" stop-color="#fff3bc" stop-opacity=".65"/>' +
+                '<stop offset=".48" stop-color="#ffc04d" stop-opacity=".26"/>' +
+                '<stop offset="1" stop-color="#ff8a00" stop-opacity="0"/>' +
+              '</radialGradient>' +
+              '<radialGradient id="' + id + '-surface" cx="34%" cy="28%" r="72%">' +
+                '<stop offset="0" stop-color="#fff8d5"/>' +
+                '<stop offset=".28" stop-color="#ffe77e"/>' +
+                '<stop offset=".66" stop-color="#ffb52e"/>' +
+                '<stop offset="1" stop-color="#ef6800"/>' +
+              '</radialGradient>' +
+              '<linearGradient id="' + id + '-rays" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop stop-color="#fff2b0"/>' +
+                '<stop offset="1" stop-color="#ff8a00"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<circle cx="64" cy="64" r="54" fill="url(#' + id + '-halo)"/>' +
+            '<path d="M64 9v9m0 92v9M9 64h9m92 0h9M25 25l7 7m64 64 7 7m0-78-7 7m-64 64-7 7M43 14l3 8m36 84 3 8M14 43l8 3m84 36 8 3m-29-79-3 8m-36 84-3 8m69-70-8 3m-84 36-8 3" fill="none" stroke="url(#' + id + '-rays)" stroke-width="2.5" stroke-linecap="round" opacity=".78"/>' +
+            '<circle cx="64" cy="64" r="30" fill="url(#' + id + '-surface)"/>' +
+            '<ellipse cx="53" cy="49" rx="9" ry="6" fill="#fff9dc" opacity=".35"/>' +
+            '<path d="M43 68c5 11 17 18 31 16" fill="none" stroke="#fff2bd" stroke-width="2" stroke-linecap="round" opacity=".24"/>' +
+            '<circle cx="82" cy="77" r="3" fill="#d95c00" opacity=".16"/>' +
+          '</svg>';
+        }
         const file = weatherIconFiles[icon] || weatherIconFiles.cloud;
         return '<img class="weather-icon-image" src="' + weatherIconBase + file + '" alt="" loading="lazy" decoding="async">';
       }
