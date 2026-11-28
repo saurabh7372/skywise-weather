@@ -299,12 +299,91 @@
     .forecast-rain { color: #7fcbca; font-size: 8px; }
     .forecast-temps { display: flex; justify-content: flex-end; gap: 7px; }
     .forecast-temps span:last-child { color: var(--text-muted); }
-    .facts-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+    .facts-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: 8px; }
     .detail-card { min-width: 0; min-height: 81px; padding: 11px; border-radius: 14px; background: var(--bg-subcard); box-shadow: none; }
     .detail-label { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 8px; }
     .detail-label svg { width: 13px; height: 13px; flex: 0 0 auto; color: var(--accent-cyan); }
     .detail-value { overflow-wrap: anywhere; margin-top: 9px; color: var(--text-primary); font-size: 17px; font-weight: 700; letter-spacing: -.04em; }
     .detail-sub { margin-top: 3px; color: var(--text-muted); font-size: 8px; line-height: 1.35; }
+    .visual-detail-card { min-height: 172px; padding: 13px; overflow: hidden; }
+    .sun-stack.sun-arc-stack { min-width: 0; }
+    .sun-path-head, .sun-path-times, .visibility-reading, .moon-reading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sun-path-status, .visibility-status { color: #86d8c8; font-size: 9px; font-weight: 700; }
+    .sun-path-svg { display: block; width: 100%; height: 91px; margin: 4px 0 0; overflow: visible; }
+    .sun-arc-track, .sun-horizon { fill: none; stroke: #38404c; stroke-linecap: round; }
+    .sun-arc-track { stroke-width: 5; }
+    .sun-horizon { stroke-width: 1; }
+    .sun-arc-day { fill: none; stroke: url(#sun-arc-gradient); stroke-width: 5; stroke-linecap: round; }
+    .sun-dot-halo { fill: rgba(255,209,102,.2); }
+    .sun-dot { fill: #ffd166; stroke: #fff1bd; stroke-width: 2; filter: drop-shadow(0 0 6px rgba(255,209,102,.8)); }
+    .sun-path-daylight { margin: -1px 0 8px; color: var(--text-primary); font-size: clamp(8px,1vw,12px); font-weight: 700; text-align: center; white-space: nowrap; }
+    .sun-path-times { padding-top: 7px; border-top: 1px solid rgba(255,255,255,.055); }
+    .sun-time-item { display: flex; flex-direction: column; gap: 3px; }
+    .sun-time-item:last-child { align-items: flex-end; }
+    .sun-time-label { color: var(--text-muted); font-size: 8px; }
+    .sun-time-value { color: var(--soft); font-size: 10px; font-weight: 700; }
+    .wind-compass-card { min-height: 172px; grid-column: span 2; }
+    .wind-compass-layout { display: grid; grid-template-columns: minmax(90px,1fr) minmax(68px,.9fr); align-items: center; gap: 8px; margin-top: 6px; }
+    .wind-compass { display: block; width: 100%; max-width: 122px; margin: 0 auto; overflow: visible; }
+    .compass-ring { fill: #191e27; stroke: #3a424e; stroke-width: 1.5; }
+    .compass-tick { stroke: #616a78; stroke-width: 1.5; stroke-linecap: round; }
+    .compass-cardinal { fill: #aab2c0; font-size: 8px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+    .compass-cardinal.north { fill: #ffd166; }
+    .compass-needle { transform-box: view-box; transform-origin: 60px 60px; transition: transform .45s ease; }
+    .compass-needle path { fill: #ff9e2c; stroke: #ffd166; stroke-width: 1; stroke-linejoin: round; }
+    .compass-center { fill: #edf2f7; stroke: #292f39; stroke-width: 3; }
+    .wind-readings { display: flex; flex-direction: column; gap: 12px; }
+    .wind-reading-label { display: block; color: var(--text-muted); font-size: 8px; }
+    .wind-reading-value { display: block; margin-top: 3px; color: var(--text-primary); font-size: 16px; font-weight: 700; white-space: nowrap; }
+    .wind-reading-value small { color: var(--text-muted); font-size: 8px; font-weight: 600; }
+    .wind-direction-note { margin: 5px 0 0; color: var(--text-muted); font-size: 8px; }
+    .visibility-reading { align-items: baseline; margin-top: 8px; }
+    .visibility-distance { color: var(--text-primary); font-size: 19px; font-weight: 700; letter-spacing: -.04em; }
+    .visibility-status[data-level="good"] { color: #53d69a; }
+    .visibility-status[data-level="moderate"] { color: #ffd166; }
+    .visibility-status[data-level="low"] { color: #ff9e78; }
+    .visibility-bars { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 5px; margin-top: 12px; }
+    .visibility-track { display: block; width: var(--bar-width); height: 7px; overflow: hidden; border-radius: 8px; background: #303943; }
+    .visibility-fill { display: block; width: var(--visibility-fill); height: 100%; border-radius: inherit; background: linear-gradient(90deg,#168d69,#59dfa1); box-shadow: 0 0 8px rgba(83,214,154,.25); transition: width .45s ease; }
+    .visibility-status-note { margin: 7px 0 0; color: var(--text-muted); font-size: 8px; }
+    .moon-layout { display: grid; grid-template-columns: 90px minmax(0,1fr); align-items: center; gap: 9px; margin-top: 5px; }
+    .moon-visual { display: block; width: 88px; height: 88px; filter: drop-shadow(0 4px 10px rgba(120,174,255,.15)); }
+    .moon-disc { fill: #252d3b; stroke: #5a6679; stroke-width: 1; }
+    .moon-lit { fill: url(#moon-fill-gradient); }
+    .moon-illumination { color: var(--text-primary); font-size: 19px; font-weight: 700; letter-spacing: -.04em; }
+    .moon-reading-label { display: block; margin-top: 2px; color: var(--text-muted); font-size: 8px; }
+    .moon-phase-name { margin-top: 6px; color: #cbd4e4; font-size: 9px; font-weight: 600; }
+    .trends-section { grid-column: 1 / -1; }
+    .trend-tabs { display: flex; align-items: center; gap: 5px; padding: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-main); }
+    .trend-tab { padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted); font-size: 9px; font-weight: 700; white-space: nowrap; transition: background .2s,color .2s; }
+    .trend-tab:hover { color: var(--text-primary); }
+    .trend-tab[aria-pressed="true"] { background: #2a303a; color: #ffd166; }
+    .trend-layout { display: grid; grid-template-columns: minmax(0,1fr) 250px; align-items: stretch; gap: 16px; }
+    .trend-chart-panel { min-width: 0; min-height: 285px; padding: 12px; border: 1px solid rgba(255,255,255,.045); border-radius: 15px; background: var(--bg-subcard); }
+    .trend-plot-wrap { position: relative; width: 100%; height: 260px; }
+    .trend-status { display: grid; min-height: 250px; place-items: center; color: var(--text-muted); font-size: 10px; text-align: center; }
+    .trend-overview { display: flex; min-width: 0; flex-direction: column; align-items: center; padding: 14px; border: 1px solid rgba(255,255,255,.045); border-radius: 15px; background: var(--bg-subcard); }
+    .trend-overview-head { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
+    .trend-overview-title { color: var(--text-primary); font-size: 11px; font-weight: 700; }
+    .trend-month-select { max-width: 108px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: #181b22; color: var(--soft); font-size: 8px; }
+    .trend-ring-wrap { position: relative; width: 116px; height: 116px; margin: 8px auto 10px; }
+    .trend-ring { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .trend-ring circle { fill: none; stroke-width: 10; }
+    .trend-ring-track { stroke: #39414d; }
+    .trend-ring-sun { stroke: #ffd166; stroke-linecap: round; transition: stroke-dasharray .35s ease; }
+    .trend-ring-rain { stroke: #5aa7ff; stroke-linecap: round; transition: stroke-dasharray .35s ease,stroke-dashoffset .35s ease; }
+    .trend-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-primary); }
+    .trend-ring-days { font-size: 20px; font-weight: 800; line-height: 1; }
+    .trend-ring-caption { margin-top: 4px; color: var(--text-muted); font-size: 7px; }
+    .trend-legend { display: flex; width: 100%; justify-content: space-between; gap: 8px; margin: 0 0 12px; color: var(--text-muted); font-size: 7px; }
+    .trend-legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .trend-legend i { width: 7px; height: 7px; border-radius: 50%; background: #ffd166; }
+    .trend-legend span:last-child i { background: #5aa7ff; }
+    .trend-summary { display: grid; width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: auto; }
+    .trend-summary-item { padding: 8px; border-radius: 10px; background: #181b22; }
+    .trend-summary-label { display: block; color: var(--text-muted); font-size: 7px; }
+    .trend-summary-value { display: block; margin-top: 4px; color: var(--text-primary); font-size: 13px; font-weight: 700; }
+    .trend-retry { margin-top: 10px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-subcard); color: var(--soft); font-size: 9px; }
     .aqi-card { background: linear-gradient(145deg,#181b22,#1a2026); }
     .aqi-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .aqi-value { display: flex; align-items: baseline; gap: 7px; margin-top: 8px; color: var(--text-primary); font-size: 27px; font-weight: 800; }
@@ -412,6 +491,17 @@
       .city-tile { min-height: 76px; padding: 9px; }
       .recommendation-grid { grid-template-columns: 1fr; }
       .facts-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .trend-tabs { max-width: 100%; overflow-x: auto; }
+      .trend-tab { padding: 7px 8px; }
+      .trends-section .section-heading { align-items: stretch; flex-direction: column; }
+      .trends-section .trend-tabs { width: 100%; justify-content: flex-start; }
+      .trend-chart-panel { min-height: 255px; padding: 8px; }
+      .trend-plot-wrap { height: 230px; }
+      .trend-overview { min-height: 320px; }
+      .sun-path-card, .wind-compass-card { grid-column: 1 / -1; }
+      .sun-stack.sun-arc-stack { display: block; }
+      .trend-layout { grid-template-columns: minmax(0,1fr); }
+      .trend-overview { min-height: 330px; }
       .forecast-row { grid-template-columns: .72fr 1.2fr .55fr .65fr; gap: 4px; padding: 0 5px; font-size: 8px; }
       .forecast-condition { gap: 4px; font-size: 8px; }
       .forecast-condition svg { width: 13px; height: 13px; }
@@ -566,18 +656,25 @@
             </header>
             <div class="today-week-content">
               <div class="hourly" id="hourly-list" aria-live="polite" aria-label="Hourly forecast"></div>
-              <div class="sun-stack" aria-label="Sun times">
-                <article class="sun-mini">
-                  <span class="sun-mini-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4 12H2m20 0h-2m-2.5-7.5-1.4 1.4M7.9 16.1l-1.4 1.4"/></svg>Sunrise</span>
-                  <span class="sun-mini-value" id="sunrise">--:--</span>
-                </article>
-                <article class="sun-mini">
-                  <span class="sun-mini-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 16h16M6 12a6 6 0 0 1 12 0"/><path d="M12 2v2"/></svg>Sunset</span>
-                  <span class="sun-mini-value" id="sunset">--:--</span>
-                </article>
-                <article class="sun-mini">
-                  <span class="sun-mini-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Day length</span>
-                  <span class="sun-mini-value" id="daylight">--</span>
+              <div class="sun-stack sun-arc-stack" aria-label="Sun path and daylight">
+                <article class="card detail-card visual-detail-card sun-path-card">
+                  <div class="sun-path-head">
+                    <span class="detail-label">Sun path</span>
+                    <span class="sun-path-status" id="sun-path-status">Live position</span>
+                  </div>
+                  <svg class="sun-path-svg" viewBox="0 0 320 110" role="img" aria-label="Sun position from sunrise to sunset">
+                    <defs><linearGradient id="sun-arc-gradient" x1="0" x2="1"><stop offset="0" stop-color="#2EC4B6"/><stop offset=".5" stop-color="#FFD166"/><stop offset="1" stop-color="#FF9E2C"/></linearGradient></defs>
+                    <path class="sun-arc-track" d="M18 88A142 70 0 0 1 302 88"/>
+                    <path class="sun-arc-day" d="M18 88A142 70 0 0 1 302 88"/>
+                    <path class="sun-horizon" d="M9 96H311"/>
+                    <circle class="sun-dot-halo" id="sun-dot-halo" cx="18" cy="88" r="11"/>
+                    <circle class="sun-dot" id="sun-dot" cx="18" cy="88" r="5"/>
+                  </svg>
+                  <p class="sun-path-daylight" id="daylight" aria-label="Total daylight duration">-- hrs -- mins</p>
+                  <div class="sun-path-times">
+                    <span class="sun-time-item"><span class="sun-time-label">Sunrise</span><strong class="sun-time-value" id="sunrise">--:--</strong></span>
+                    <span class="sun-time-item"><span class="sun-time-label">Sunset</span><strong class="sun-time-value" id="sunset">--:--</strong></span>
+                  </div>
                 </article>
               </div>
             </div>
@@ -668,8 +765,58 @@
               <article class="card detail-card"><div class="detail-label">Feels like</div><div class="detail-value" id="detail-feels">--°</div><div class="detail-sub">Apparent temperature</div></article>
               <article class="card detail-card"><div class="detail-label">Pressure</div><div class="detail-value" id="detail-pressure">--</div><div class="detail-sub">hPa</div></article>
               <article class="card detail-card"><div class="detail-label">Dew point</div><div class="detail-value" id="detail-dew-point">--°</div><div class="detail-sub">Moisture in air</div></article>
-              <article class="card detail-card"><div class="detail-label">Visibility</div><div class="detail-value" id="detail-visibility">--</div><div class="detail-sub">Current estimate</div></article>
-              <article class="card detail-card"><div class="detail-label">Moon phase</div><div class="detail-value" id="detail-moon">--</div><div class="detail-sub" id="moon-note">Lunar illumination --</div></article>
+              <article class="card detail-card visual-detail-card visibility-card">
+                <div class="detail-label">Visibility</div>
+                <div class="visibility-reading"><strong class="visibility-distance" id="detail-visibility">--</strong><span class="visibility-status" id="visibility-status">Checking</span></div>
+                <div class="visibility-bars" id="visibility-bars" aria-hidden="true">
+                  <span class="visibility-track" style="--bar-width:100%"><span class="visibility-fill"></span></span>
+                  <span class="visibility-track" style="--bar-width:82%"><span class="visibility-fill"></span></span>
+                  <span class="visibility-track" style="--bar-width:64%"><span class="visibility-fill"></span></span>
+                  <span class="visibility-track" style="--bar-width:46%"><span class="visibility-fill"></span></span>
+                  <span class="visibility-track" style="--bar-width:28%"><span class="visibility-fill"></span></span>
+                </div>
+                <p class="visibility-status-note" id="visibility-note">Current estimate</p>
+              </article>
+              <article class="card detail-card visual-detail-card wind-compass-card">
+                <div class="detail-label">Wind compass</div>
+                <div class="wind-compass-layout">
+                  <svg class="wind-compass" viewBox="0 0 120 120" role="img" aria-label="Wind direction compass">
+                    <circle class="compass-ring" cx="60" cy="60" r="49"/>
+                    <path class="compass-tick" d="M60 14v5m46 41h-5M60 106v-5M14 60h5"/>
+                    <text class="compass-cardinal north" x="60" y="7">N</text>
+                    <text class="compass-cardinal" x="113" y="60">E</text>
+                    <text class="compass-cardinal" x="60" y="116">S</text>
+                    <text class="compass-cardinal" x="7" y="60">W</text>
+                    <g class="compass-needle" id="wind-needle">
+                      <path d="M60 25 68 64 60 59 52 64Z"/>
+                    </g>
+                    <circle class="compass-center" cx="60" cy="60" r="4"/>
+                  </svg>
+                  <div class="wind-readings">
+                    <div><span class="wind-reading-label">Wind speed</span><strong class="wind-reading-value" id="wind-speed-value">-- <small>km/h</small></strong></div>
+                    <div><span class="wind-reading-label">Wind gusts</span><strong class="wind-reading-value" id="wind-gust-value">-- <small>km/h</small></strong></div>
+                  </div>
+                </div>
+                <p class="wind-direction-note" id="wind-direction-note">Direction unavailable</p>
+              </article>
+              <article class="card detail-card visual-detail-card moon-card">
+                <div class="detail-label">Moon phase</div>
+                <div class="moon-layout">
+                  <svg class="moon-visual" viewBox="0 0 120 120" role="img" aria-label="Moon illumination">
+                    <defs><linearGradient id="moon-fill-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F1DC"/><stop offset="1" stop-color="#AFC9F4"/></linearGradient></defs>
+                    <circle class="moon-disc" cx="60" cy="60" r="43"/>
+                    <path class="moon-lit" id="moon-lit" d=""/>
+                  </svg>
+                  <div class="moon-reading">
+                    <div>
+                      <div class="moon-illumination" id="moon-percentage">--%</div>
+                      <span class="moon-reading-label">Phase of moon</span>
+                      <div class="moon-phase-name" id="detail-moon">--</div>
+                    </div>
+                  </div>
+                </div>
+                <p class="detail-sub" id="moon-note">Lunar illumination --</p>
+              </article>
               <article class="card detail-card"><div class="detail-label">Precipitation</div><div class="detail-value" id="detail-precipitation">-- mm</div><div class="detail-sub">Current precipitation</div></article>
             </div>
           </section>
@@ -687,12 +834,57 @@
             <p class="aqi-guidance" id="aqi-guidance">Checking air quality guidance…</p>
           </section>
         </div>
+        <section class="bento-card trends-section" aria-labelledby="trends-title">
+          <header class="section-heading">
+            <div>
+              <h2 id="trends-title">Weather Trends &amp; Overview</h2>
+              <span class="section-note" id="trends-range">Past 12 months · selected city</span>
+            </div>
+            <div class="trend-tabs" role="group" aria-label="Weather trend">
+              <button class="trend-tab" type="button" data-trend="temperature" aria-pressed="true">Temperature</button>
+              <button class="trend-tab" type="button" data-trend="precipitation" aria-pressed="false">Precipitation</button>
+              <button class="trend-tab" type="button" data-trend="humidity" aria-pressed="false">Humidity</button>
+              <button class="trend-tab" type="button" data-trend="wind" aria-pressed="false">Wind</button>
+            </div>
+          </header>
+          <div class="trend-layout">
+            <div class="trend-chart-panel">
+              <p class="trend-status" id="trend-status" role="status">Historical weather trends will load with the forecast.</p>
+              <div class="trend-plot-wrap" id="trend-plot-wrap" hidden>
+                <canvas id="trend-chart" role="img" aria-label="Monthly weather trends for the selected city"></canvas>
+              </div>
+            </div>
+            <aside class="trend-overview" aria-label="Monthly weather summary">
+              <div class="trend-overview-head">
+                <span class="trend-overview-title">Monthly overview</span>
+                <select class="trend-month-select" id="trend-month" aria-label="Select summary month" disabled>
+                  <option value="">--</option>
+                </select>
+              </div>
+              <div class="trend-ring-wrap">
+                <svg class="trend-ring" viewBox="0 0 120 120" role="img" aria-label="Sunny, cloudy, and rain days">
+                  <circle class="trend-ring-track" cx="60" cy="60" r="44"/>
+                  <circle class="trend-ring-sun" id="trend-ring-sun" cx="60" cy="60" r="44" stroke-dasharray="0 276.46"/>
+                  <circle class="trend-ring-rain" id="trend-ring-rain" cx="60" cy="60" r="44" stroke-dasharray="0 276.46" stroke-dashoffset="0"/>
+                </svg>
+                <div class="trend-ring-center"><strong class="trend-ring-days" id="trend-days">--</strong><span class="trend-ring-caption">observed days</span></div>
+              </div>
+              <div class="trend-legend"><span><i></i><span id="trend-sun-days">Sunny/cloudy --</span></span><span><i></i><span id="trend-rain-days">Rain --</span></span></div>
+              <div class="trend-summary">
+                <div class="trend-summary-item"><span class="trend-summary-label">Average high</span><strong class="trend-summary-value" id="trend-average-high">--</strong></div>
+                <div class="trend-summary-item"><span class="trend-summary-label">Average low</span><strong class="trend-summary-value" id="trend-average-low">--</strong></div>
+              </div>
+            </aside>
+          </div>
+          <button class="trend-retry" id="trend-retry" type="button" hidden>Retry history</button>
+        </section>
       </main>
       <footer class="footer">Weather data: Open-Meteo</footer>
     </div>
   </div>
   <div class="notice" id="notice" role="alert" hidden></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
   <script>
     (() => {
       const $ = (selector) => document.querySelector(selector);
@@ -741,6 +933,10 @@
       let temperatureUnit = "C";
       let latestWeather = null;
       let latestAir = null;
+      let historyRequestId = 0;
+      let historyMonths = [];
+      let historyChart = null;
+      let selectedTrend = "temperature";
       const otherCityWeather = new Map();
 
       function displayedCities() {
@@ -928,6 +1124,10 @@
         updateUnitButtons();
         savePreferences();
         if (latestWeather) renderWeather(latestWeather, latestAir);
+        if (historyMonths.length) {
+          renderTrendChart();
+          renderTrendOverview();
+        }
         displayedCities().forEach((city, index) => {
           const current = otherCityWeather.get(cityWeatherKey(city));
           const tile = $("#other-cities-grid").children[index];
@@ -1184,7 +1384,7 @@
           const params = new URLSearchParams({
             latitude: String(nextLocation.latitude),
             longitude: String(nextLocation.longitude),
-            current: "temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,is_day,precipitation,weather_code,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m",
+            current: "temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,is_day,precipitation,weather_code,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
             hourly: "temperature_2m,precipitation_probability,weather_code,uv_index,is_day,visibility",
             daily: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max",
             timezone: "auto",
@@ -1206,6 +1406,7 @@
           latestWeather = weather;
           latestAir = air;
           renderWeather(weather, air);
+          loadHistoricalTrends(location, weather.timezone);
           if (announce) showNotice("Showing the forecast for " + location.name + ".");
         } catch (error) {
           if (requestId === activeRequest) {
@@ -1251,10 +1452,19 @@
         $("#detail-dew-point").textContent = formatTemperature(current.dew_point_2m);
         const visibilityIndex = hourly.time.findIndex((time) => time.slice(0, 13) === current.time.slice(0, 13));
         const visibility = visibilityIndex >= 0 ? hourly.visibility[visibilityIndex] : NaN;
-        $("#detail-visibility").textContent = formatVisibility(visibility);
+        renderVisibility(visibility);
+        $("#wind-speed-value").innerHTML = safeNumber(current.wind_speed_10m) + " <small>km/h</small>";
+        $("#wind-gust-value").innerHTML = safeNumber(current.wind_gusts_10m) + " <small>km/h</small>";
+        $("#wind-needle").style.transform = "rotate(" + (Number.isFinite(current.wind_direction_10m) ? current.wind_direction_10m : 0) + "deg)";
+        $("#wind-direction-note").textContent = Number.isFinite(current.wind_direction_10m)
+          ? windDirection(current.wind_direction_10m) + " · " + Math.round(current.wind_direction_10m) + "°"
+          : "Direction unavailable";
         const moon = moonPhase(new Date());
         $("#detail-moon").textContent = moon.name;
         $("#moon-note").textContent = moon.illumination + "% illumination";
+        $("#moon-percentage").textContent = moon.illumination + "%";
+        $("#moon-lit").setAttribute("d", moonIlluminationPath(moon.phase));
+        $(".moon-visual").setAttribute("aria-label", moon.name + ", " + moon.illumination + "% illuminated");
 
         const uv = daily.uv_index_max[todayIndex];
         $("#detail-uv").textContent = safeNumber(uv, 1);
@@ -1283,6 +1493,38 @@
         return meters < 1000 ? Math.round(meters) + " m" : (meters / 1000).toFixed(1) + " km";
       }
 
+      function renderVisibility(meters) {
+        $("#detail-visibility").textContent = formatVisibility(meters);
+        const status = $("#visibility-status");
+        const note = $("#visibility-note");
+        const fills = $("#visibility-bars").querySelectorAll(".visibility-fill");
+        if (!Number.isFinite(meters)) {
+          status.textContent = "Unavailable";
+          status.dataset.level = "low";
+          note.textContent = "Current estimate unavailable";
+          fills.forEach((fill) => fill.style.setProperty("--visibility-fill", "0%"));
+          return;
+        }
+        const level = meters >= 10000 ? "good" : meters >= 1000 ? "moderate" : "low";
+        const label = level === "good" ? "Good" : level === "moderate" ? "Moderate" : "Limited";
+        const percent = Math.max(0, Math.min(100, meters / 20000 * 100));
+        status.textContent = label;
+        status.dataset.level = level;
+        note.textContent = meters >= 10000 ? "Clear view" : meters >= 1000 ? "Some distance haze" : "Reduced visibility";
+        fills.forEach((fill) => fill.style.setProperty("--visibility-fill", percent + "%"));
+      }
+
+      function moonIlluminationPath(phase) {
+        const radius = 43;
+        const cosine = Math.cos(phase * 2 * Math.PI);
+        const terminatorRadius = Math.max(.01, Math.abs(cosine) * radius);
+        const waxing = phase < .5;
+        const outerSweep = waxing ? 1 : 0;
+        const innerSweep = waxing ? (cosine >= 0 ? 0 : 1) : (cosine >= 0 ? 1 : 0);
+        return "M60 17 A43 43 0 0 " + outerSweep + " 60 103 A" +
+          terminatorRadius.toFixed(2) + " 43 0 0 " + innerSweep + " 60 17 Z";
+      }
+
       function moonPhase(date) {
         const synodicMonth = 29.530588853;
         const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14);
@@ -1297,7 +1539,7 @@
                   : phase < 0.715 ? "Waning Gibbous"
                     : phase < 0.785 ? "Last Quarter"
                       : "Waning Crescent";
-        return { name, illumination };
+        return { name, illumination, phase };
       }
 
       function renderHourly(hourly, current, timezone) {
@@ -1403,11 +1645,18 @@
       function renderSun(sunrise, sunset, timezone) {
         const rise = new Date(sunrise + "Z");
         const set = new Date(sunset + "Z");
+        if (!Number.isFinite(rise.getTime()) || !Number.isFinite(set.getTime()) || set <= rise) {
+          $("#sun-path-status").textContent = "Unavailable";
+          $("#daylight").textContent = "Daylight unavailable";
+          return;
+        }
         const clockOptions = { hour: "numeric", minute: "2-digit", timeZone: "UTC" };
         $("#sunrise").textContent = new Intl.DateTimeFormat("en", clockOptions).format(rise);
         $("#sunset").textContent = new Intl.DateTimeFormat("en", clockOptions).format(set);
-        const hours = (set - rise) / 3600000;
-        $("#daylight").textContent = Number.isFinite(hours) ? Math.floor(hours) + "h " + Math.round((hours % 1) * 60) + "m of daylight" : "Daylight";
+        const daylightMinutes = Math.round((set - rise) / 60000);
+        const hours = Math.floor(daylightMinutes / 60);
+        const minutes = daylightMinutes % 60;
+        $("#daylight").textContent = hours + " hrs " + minutes + " mins";
         const parts = new Intl.DateTimeFormat("en", {
           timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit",
           hour: "2-digit", minute: "2-digit", hourCycle: "h23"
@@ -1417,13 +1666,16 @@
         }, {});
         const current = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour), Number(parts.minute));
         const position = Math.max(0, Math.min(1, (current - rise.getTime()) / (set - rise)));
-        const x = 13 + 294 * position;
-        const y = 82 - 55 * Math.sin(position * Math.PI);
+        const x = 18 + 284 * position;
+        const y = 88 - 70 * Math.sin(position * Math.PI);
         const sunDot = $("#sun-dot");
-        if (sunDot) {
-          sunDot.setAttribute("cx", x.toFixed(1));
-          sunDot.setAttribute("cy", y.toFixed(1));
-        }
+        sunDot.setAttribute("cx", x.toFixed(1));
+        sunDot.setAttribute("cy", y.toFixed(1));
+        $("#sun-dot-halo").setAttribute("cx", x.toFixed(1));
+        $("#sun-dot-halo").setAttribute("cy", y.toFixed(1));
+        $("#sun-path-status").textContent = current >= rise.getTime() && current <= set.getTime()
+          ? "Sun above horizon"
+          : "Sun below horizon";
       }
 
       function renderAir(air) {
@@ -1442,6 +1694,289 @@
         $("#aqi-guidance").textContent = guidance;
         $("#aqi-indicator").style.marginLeft = Math.min(99, Math.max(0, value / 300 * 100)) + "%";
         $("#aqi-card").title = "US AQI " + Math.round(value) + ". PM2.5: " + safeNumber(air.current.pm2_5, 1) + " µg/m³; PM10: " + safeNumber(air.current.pm10, 1) + " µg/m³.";
+      }
+
+      const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      function dateInTimezone(date, timezone) {
+        const parts = new Intl.DateTimeFormat("en", {
+          timeZone: timezone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(date).reduce((values, part) => {
+          values[part.type] = part.value;
+          return values;
+        }, {});
+        return parts.year + "-" + parts.month + "-" + parts.day;
+      }
+
+      function offsetIsoDate(isoDate, days) {
+        const date = new Date(isoDate + "T00:00:00Z");
+        date.setUTCDate(date.getUTCDate() + days);
+        return date.toISOString().slice(0, 10);
+      }
+
+      function average(values) {
+        const valid = values.filter(Number.isFinite);
+        return valid.length ? valid.reduce((total, value) => total + value, 0) / valid.length : null;
+      }
+
+      function historyDateRange(timezone) {
+        const archiveEnd = offsetIsoDate(dateInTimezone(new Date(), timezone), -5);
+        const endParts = archiveEnd.split("-").map(Number);
+        const start = new Date(Date.UTC(endParts[0], endParts[1] - 12, 1)).toISOString().slice(0, 10);
+        return { start, end: archiveEnd };
+      }
+
+      function aggregateHistory(daily, range) {
+        const months = monthLabels.map((_, month) => ({
+          month,
+          year: null,
+          days: 0,
+          highs: [],
+          lows: [],
+          precipitation: [],
+          humidity: [],
+          wind: [],
+          sunnyCloudyDays: 0,
+          rainDays: 0
+        }));
+        const isRainCode = (code) =>
+          (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+
+        daily.time.forEach((date, index) => {
+          if (date < range.start || date > range.end) return;
+          const monthIndex = Number(date.slice(5, 7)) - 1;
+          const month = months[monthIndex];
+          const code = daily.weather_code[index];
+          const precipitation = daily.precipitation_sum[index];
+          month.year = Number(date.slice(0, 4));
+          month.days += 1;
+          month.highs.push(daily.temperature_2m_max[index]);
+          month.lows.push(daily.temperature_2m_min[index]);
+          month.precipitation.push(precipitation);
+          month.humidity.push(daily.relative_humidity_2m_mean[index]);
+          month.wind.push(daily.wind_speed_10m_max[index]);
+          if (Number.isFinite(code) && code >= 0 && code <= 3) month.sunnyCloudyDays += 1;
+          if ((Number.isFinite(code) && isRainCode(code)) ||
+            (!Number.isFinite(code) && Number.isFinite(precipitation) && precipitation >= 1)) {
+            month.rainDays += 1;
+          }
+        });
+        return months.map((month) => ({
+          ...month,
+          key: month.year ? month.year + "-" + String(month.month + 1).padStart(2, "0") : "",
+          averageHigh: average(month.highs),
+          averageLow: average(month.lows),
+          precipitationTotal: month.precipitation.reduce((total, value) => total + (Number.isFinite(value) ? value : 0), 0),
+          averageHumidity: average(month.humidity),
+          averageWind: average(month.wind)
+        }));
+      }
+
+      function updateTrendMonthOptions() {
+        const select = $("#trend-month");
+        const availableMonths = historyMonths
+          .filter((month) => month.days > 0)
+          .sort((first, second) => first.key.localeCompare(second.key));
+        select.replaceChildren();
+        availableMonths.forEach((month) => {
+          const option = document.createElement("option");
+          option.value = month.key;
+          option.textContent = monthLabels[month.month] + " " + month.year;
+          select.append(option);
+        });
+        select.disabled = availableMonths.length === 0;
+        if (availableMonths.length) select.value = availableMonths[availableMonths.length - 1].key;
+      }
+
+      function renderTrendOverview() {
+        const selected = historyMonths.find((month) => month.key === $("#trend-month").value);
+        if (!selected) return;
+        const circumference = 2 * Math.PI * 44;
+        const sunLength = circumference * selected.sunnyCloudyDays / Math.max(1, selected.days);
+        const rainLength = circumference * selected.rainDays / Math.max(1, selected.days);
+        $("#trend-ring-sun").setAttribute("stroke-dasharray", sunLength + " " + circumference);
+        $("#trend-ring-rain").setAttribute("stroke-dasharray", rainLength + " " + circumference);
+        $("#trend-ring-rain").setAttribute("stroke-dashoffset", String(-sunLength));
+        $("#trend-days").textContent = selected.days;
+        $("#trend-sun-days").textContent = "Sunny/cloudy " + selected.sunnyCloudyDays;
+        $("#trend-rain-days").textContent = "Rain " + selected.rainDays;
+        $("#trend-average-high").textContent = formatTemperature(selected.averageHigh);
+        $("#trend-average-low").textContent = formatTemperature(selected.averageLow);
+        $(".trend-ring").setAttribute(
+          "aria-label",
+          monthLabels[selected.month] + " " + selected.year + ": " + selected.sunnyCloudyDays +
+          " sunny or cloudy days and " + selected.rainDays + " rain days"
+        );
+      }
+
+      function renderTrendChart() {
+        if (historyChart) historyChart.destroy();
+        const canvas = $("#trend-chart");
+        const context = canvas.getContext("2d");
+        const temperature = selectedTrend === "temperature";
+        const metric = {
+          temperature: { label: "Temperature", unit: "°" + temperatureUnit },
+          precipitation: { label: "Precipitation", unit: "mm" },
+          humidity: { label: "Relative humidity", unit: "%" },
+          wind: { label: "Wind speed", unit: "km/h" }
+        }[selectedTrend];
+        canvas.setAttribute("aria-label", metric.label + " across the past 12 months for " + location.name);
+        const chartGradient = (topColor, bottomColor) => {
+          const gradient = context.createLinearGradient(0, 0, 0, 260);
+          gradient.addColorStop(0, topColor);
+          gradient.addColorStop(1, bottomColor);
+          return gradient;
+        };
+        const monthlyValues = (property) => historyMonths.map((month) => {
+          const value = month[property];
+          if (!Number.isFinite(value)) return null;
+          return selectedTrend === "temperature" ? temperatureValue(value) : value;
+        });
+        let datasets;
+        if (temperature) {
+          datasets = [
+            {
+              label: "Daily high",
+              data: monthlyValues("averageHigh"),
+              borderColor: "#ff865a",
+              backgroundColor: chartGradient("rgba(255,134,90,.28)", "rgba(255,134,90,.015)"),
+              fill: true,
+              tension: .38,
+              borderWidth: 2,
+              pointRadius: 2,
+              pointHoverRadius: 5
+            },
+            {
+              label: "Daily low",
+              data: monthlyValues("averageLow"),
+              borderColor: "#5aa7ff",
+              backgroundColor: chartGradient("rgba(90,167,255,.22)", "rgba(90,167,255,.015)"),
+              fill: true,
+              tension: .38,
+              borderWidth: 2,
+              pointRadius: 2,
+              pointHoverRadius: 5
+            }
+          ];
+        } else {
+          const property = selectedTrend === "precipitation" ? "precipitationTotal"
+            : selectedTrend === "humidity" ? "averageHumidity"
+              : "averageWind";
+          const color = selectedTrend === "precipitation" ? "#5aa7ff"
+            : selectedTrend === "humidity" ? "#2ec4b6"
+              : "#b39aff";
+          const rgb = selectedTrend === "precipitation" ? "90,167,255"
+            : selectedTrend === "humidity" ? "46,196,182"
+              : "179,154,255";
+          datasets = [{
+            label: metric.label,
+            data: monthlyValues(property),
+            borderColor: color,
+            backgroundColor: chartGradient("rgba(" + rgb + ",.26)", "rgba(" + rgb + ",.015)"),
+            fill: true,
+            tension: .38,
+            borderWidth: 2,
+            pointRadius: 2,
+            pointHoverRadius: 5
+          }];
+        }
+        historyChart = new Chart(context, {
+          type: "line",
+          data: { labels: monthLabels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            animation: { duration: 350 },
+            plugins: {
+              legend: {
+                display: temperature,
+                position: "top",
+                align: "start",
+                labels: { color: "#b9c1cf", usePointStyle: true, boxWidth: 7, boxHeight: 7, padding: 16, font: { size: 9 } }
+              },
+              tooltip: {
+                backgroundColor: "#11151c",
+                borderColor: "#343b47",
+                borderWidth: 1,
+                titleColor: "#fff",
+                bodyColor: "#cbd2de",
+                padding: 10,
+                callbacks: {
+                  title(items) {
+                    const month = historyMonths[items[0].dataIndex];
+                    return month && month.year ? monthLabels[month.month] + " " + month.year : monthLabels[items[0].dataIndex];
+                  },
+                  label(item) {
+                    return item.dataset.label + ": " + safeNumber(item.parsed.y, selectedTrend === "precipitation" ? 1 : 0) + metric.unit;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: "#8e95a5", maxRotation: 0, font: { size: 8 } },
+                border: { display: false }
+              },
+              y: {
+                title: { display: true, text: metric.unit, color: "#8e95a5", font: { size: 8 } },
+                grid: { color: "rgba(255,255,255,.06)" },
+                ticks: {
+                  color: "#8e95a5",
+                  font: { size: 8 },
+                  callback: (value) => safeNumber(Number(value), selectedTrend === "precipitation" ? 1 : 0)
+                },
+                border: { display: false }
+              }
+            }
+          }
+        });
+        $("#trend-plot-wrap").hidden = false;
+        $("#trend-status").hidden = true;
+      }
+
+      async function loadHistoricalTrends(city, timezone) {
+        const requestId = ++historyRequestId;
+        if (historyChart) {
+          historyChart.destroy();
+          historyChart = null;
+        }
+        historyMonths = [];
+        $("#trend-month").disabled = true;
+        $("#trend-plot-wrap").hidden = true;
+        $("#trend-status").hidden = false;
+        $("#trend-status").textContent = "Loading 12 months of weather history for " + city.name + "…";
+        $("#trend-retry").hidden = true;
+        try {
+          if (typeof Chart === "undefined") throw new Error("The weather chart library couldn't be loaded.");
+          const range = historyDateRange(timezone);
+          const params = new URLSearchParams({
+            latitude: String(city.latitude),
+            longitude: String(city.longitude),
+            start_date: range.start,
+            end_date: range.end,
+            daily: "temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code,relative_humidity_2m_mean,wind_speed_10m_max",
+            timezone: timezone
+          });
+          const response = await getJson("https://archive-api.open-meteo.com/v1/archive?" + params.toString());
+          if (!response.daily || !Array.isArray(response.daily.time) || !response.daily.time.length) {
+            throw new Error("The archive returned no daily observations for this location.");
+          }
+          if (requestId !== historyRequestId) return;
+          historyMonths = aggregateHistory(response.daily, range);
+          if (!historyMonths.some((month) => month.days > 0)) throw new Error("No monthly observations were available for the selected dates.");
+          $("#trends-range").textContent = range.start + " – " + range.end + " · " + city.name;
+          updateTrendMonthOptions();
+          renderTrendChart();
+          renderTrendOverview();
+        } catch (error) {
+          if (requestId !== historyRequestId) return;
+          $("#trend-status").textContent = "Weather history unavailable: " + error.message;
+          $("#trend-retry").hidden = false;
+        }
       }
 
       function renderRecommendations(current, hourly, daily, todayIndex) {
@@ -1598,6 +2133,19 @@
       });
       $("#unit-c").addEventListener("click", () => setTemperatureUnit("C"));
       $("#unit-f").addEventListener("click", () => setTemperatureUnit("F"));
+      document.querySelectorAll(".trend-tab").forEach((button) => {
+        button.addEventListener("click", () => {
+          selectedTrend = button.dataset.trend;
+          document.querySelectorAll(".trend-tab").forEach((tab) => {
+            tab.setAttribute("aria-pressed", String(tab === button));
+          });
+          if (historyMonths.length) renderTrendChart();
+        });
+      });
+      $("#trend-month").addEventListener("change", renderTrendOverview);
+      $("#trend-retry").addEventListener("click", () => {
+        if (latestWeather) loadHistoricalTrends(location, latestWeather.timezone);
+      });
       $("#favorite-toggle").addEventListener("click", addCurrentFavorite);
       $("#refresh-button").addEventListener("click", () => loadWeather(location));
       $("#theme-button").addEventListener("click", () => showNotice("Dark mode is enabled."));
@@ -1613,6 +2161,12 @@
       renderFavorites();
       loadOtherCities();
       loadWeather(location);
+      window.setInterval(() => {
+        if (!latestWeather) return;
+        const today = dateInTimezone(new Date(), latestWeather.timezone);
+        const todayIndex = Math.max(0, latestWeather.daily.time.indexOf(today));
+        renderSun(latestWeather.daily.sunrise[todayIndex], latestWeather.daily.sunset[todayIndex], latestWeather.timezone);
+      }, 60000);
     })();
   </script>
 </body>
