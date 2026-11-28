@@ -104,7 +104,9 @@
     .topbar-kicker { margin: 0 0 4px; color: var(--text-muted); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     .topbar-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.04em; }
     .top-actions { display: flex; min-width: 0; align-items: center; gap: 10px; }
-    .search { position: relative; width: min(330px,32vw); }
+    .search-cluster { display: flex; width: min(390px,36vw); min-width: 0; flex-direction: column; gap: 5px; }
+    .search-row { display: flex; min-width: 0; align-items: center; gap: 8px; }
+    .search { position: relative; width: auto; min-width: 0; flex: 1; }
     .search svg { position: absolute; top: 50%; left: 16px; width: 17px; height: 17px; color: var(--text-muted); transform: translateY(-50%); pointer-events: none; }
     .search input {
       width: 100%;
@@ -139,7 +141,7 @@
     .location-button svg { color: var(--accent-cyan); }
     .notification-button { position: relative; width: 42px; }
     .notification-button::after { position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border: 1px solid var(--bg-card); border-radius: 50%; background: #ff9e2c; content: ""; }
-    .brand-wordmark { padding: 0 4px 0 8px; color: var(--text-primary); font-size: 15px; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; }
+    .brand-wordmark { padding-left: 4px; color: var(--text-primary); font-size: 13px; font-weight: 800; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
     button:disabled { cursor: wait; opacity: .65; }
     .unit-toggle { display: inline-flex; height: 36px; padding: 3px; border: 1px solid var(--border); border-radius: 12px; background: rgba(15,17,21,.54); }
     .unit-toggle button { min-width: 39px; padding: 0 9px; border: 0; border-radius: 9px; background: transparent; color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -341,12 +343,12 @@
       .topbar { flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
       .topbar-copy { display: none; }
       .top-actions { width: 100%; flex-wrap: wrap; gap: 6px; }
-      .search { width: auto; min-width: 0; flex: 1 1 calc(100% - 44px); }
+      .search-cluster { width: 100%; flex: 1 1 100%; gap: 5px; }
+      .search-row { gap: 6px; }
       .search input { height: 40px; }
       .location-button { width: 38px; min-width: 38px; height: 38px; padding: 0; }
       .icon-button, .notification-button { width: 38px; min-width: 38px; height: 38px; }
       .favorite-label { display: none; }
-      .brand-wordmark { font-size: 13px; }
       .unit-toggle { height: 36px; }
       .unit-toggle button { min-width: 34px; padding: 0 6px; }
       .favorites-strip { margin-bottom: 12px; }
@@ -481,24 +483,28 @@
           <p class="topbar-title">Weather overview</p>
         </div>
         <div class="top-actions">
-          <form class="search" id="search-form" role="search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input id="city-search" type="search" placeholder="Search city..." autocomplete="off" aria-label="Search a city">
-            <div class="suggestions" id="suggestions" hidden></div>
-          </form>
-          <button class="location-button" id="locate-button" type="button" aria-label="Use my current location" title="Use my current location">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
-          </button>
+          <div class="search-cluster">
+            <span class="brand-wordmark" aria-label="SkyWise">SkyWise</span>
+            <div class="search-row">
+              <form class="search" id="search-form" role="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input id="city-search" type="search" placeholder="Search city..." autocomplete="off" aria-label="Search a city">
+                <div class="suggestions" id="suggestions" hidden></div>
+              </form>
+              <button class="location-button" id="locate-button" type="button" aria-label="Use my current location" title="Use my current location">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+              </button>
+            </div>
+          </div>
           <button class="icon-button favorite-button" id="favorite-toggle" type="button" aria-pressed="false" title="Save this city to favorites">
             <span aria-hidden="true">☆</span><span class="favorite-label">Save city</span>
           </button>
           <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh weather" title="Refresh weather">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.7 9a8 8 0 0 1 13.2-2L20 12M4 17v-5h5"/><path d="M19.3 15a8 8 0 0 1-13.2 2L4 12"/></svg>
           </button>
-          <button class="icon-button notification-button" id="notification-button" type="button" aria-label="Weather notifications" title="Weather notifications">
+          <button class="icon-button notification-button" id="notification-button" type="button" aria-label="Send weather notification" title="Send weather notification">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
           </button>
-          <span class="brand-wordmark" aria-label="SkyWise">SkyWise</span>
         </div>
       </header>
 
@@ -1013,6 +1019,50 @@
           notice.append(button);
         }
         showNotice.timer = window.setTimeout(() => { notice.hidden = true; }, 6500);
+      }
+      async function sendWeatherNotification() {
+        if (!latestWeather || !latestWeather.current) {
+          showNotice("Weather is still loading. Try the notification again in a moment.");
+          return;
+        }
+        if (!("Notification" in window)) {
+          showNotice("This browser doesn't support system notifications. Your weather is still available on this page.");
+          return;
+        }
+
+        let permission = Notification.permission;
+        if (permission === "default") {
+          try {
+            permission = await Notification.requestPermission();
+          } catch (error) {
+            showNotice("Couldn't request notification permission: " + error.message);
+            return;
+          }
+        }
+        if (permission !== "granted") {
+          showNotice(permission === "denied"
+            ? "Notifications are blocked for this site. Allow them in your browser's site settings."
+            : "Notification permission wasn't granted. You can still check live conditions on this page.");
+          return;
+        }
+
+        const current = latestWeather.current;
+        const [condition] = weatherInfo(current.weather_code);
+        const parts = [
+          safeNumber(temperatureValue(current.temperature_2m)) + "°" + temperatureUnit,
+          condition
+        ];
+        const aqi = latestAir && latestAir.current && latestAir.current.us_aqi;
+        if (Number.isFinite(aqi)) {
+          const [label] = aqiDescription(aqi);
+          parts.push("US AQI " + Math.round(aqi) + " · " + label);
+        }
+        try {
+          new Notification("SkyWise · " + location.name, { body: parts.join(" · ") });
+          showNotice("Weather notification sent for " + location.name + ".");
+        } catch (error) {
+          showNotice("Couldn't send the browser notification: " + error.message);
+        }
       }
       function hideSuggestions() {
         $("#suggestions").hidden = true;
@@ -1540,15 +1590,7 @@
           showNotice("No saved cities yet. Use the star button to save this city.");
         }
       });
-      $("#notification-button").addEventListener("click", () => {
-        const value = latestAir && latestAir.current && latestAir.current.us_aqi;
-        if (Number.isFinite(value)) {
-          const [label, guidance] = aqiDescription(value);
-          showNotice("Air quality: " + label + " (US AQI " + Math.round(value) + "). " + guidance);
-        } else {
-          showNotice("No weather alerts are available right now.");
-        }
-      });
+      $("#notification-button").addEventListener("click", sendWeatherNotification);
       loadPreferences();
       updateUnitButtons();
       renderFavorites();
