@@ -1020,32 +1020,7 @@
         }
         showNotice.timer = window.setTimeout(() => { notice.hidden = true; }, 6500);
       }
-      async function sendWeatherNotification() {
-        if (!latestWeather || !latestWeather.current) {
-          showNotice("Weather is still loading. Try the notification again in a moment.");
-          return;
-        }
-        if (!("Notification" in window)) {
-          showNotice("This browser doesn't support system notifications. Your weather is still available on this page.");
-          return;
-        }
-
-        let permission = Notification.permission;
-        if (permission === "default") {
-          try {
-            permission = await Notification.requestPermission();
-          } catch (error) {
-            showNotice("Couldn't request notification permission: " + error.message);
-            return;
-          }
-        }
-        if (permission !== "granted") {
-          showNotice(permission === "denied"
-            ? "Notifications are blocked for this site. Allow them in your browser's site settings."
-            : "Notification permission wasn't granted. You can still check live conditions on this page.");
-          return;
-        }
-
+      function weatherNotificationBody() {
         const current = latestWeather.current;
         const [condition] = weatherInfo(current.weather_code);
         const parts = [
@@ -1057,11 +1032,40 @@
           const [label] = aqiDescription(aqi);
           parts.push("US AQI " + Math.round(aqi) + " · " + label);
         }
+        return parts.join(" · ");
+      }
+      async function sendWeatherNotification() {
+        if (!latestWeather || !latestWeather.current) {
+          showNotice("Weather is still loading. Try the notification again in a moment.");
+          return;
+        }
+        const body = weatherNotificationBody();
+        if (!("Notification" in window)) {
+          showNotice("System notifications aren't supported here. Weather update: " + body);
+          return;
+        }
+
+        let permission = Notification.permission;
+        if (permission === "default") {
+          try {
+            permission = await Notification.requestPermission();
+          } catch (error) {
+            showNotice("Couldn't request notification permission: " + error.message + ". Weather update: " + body);
+            return;
+          }
+        }
+        if (permission !== "granted") {
+          showNotice(permission === "denied"
+            ? "Notifications are blocked for this site. Weather update: " + body + ". Enable notifications in your browser's site settings to receive system alerts."
+            : "Notification permission wasn't granted. Weather update: " + body);
+          return;
+        }
+
         try {
-          new Notification("SkyWise · " + location.name, { body: parts.join(" · ") });
+          new Notification("SkyWise · " + location.name, { body });
           showNotice("Weather notification sent for " + location.name + ".");
         } catch (error) {
-          showNotice("Couldn't send the browser notification: " + error.message);
+          showNotice("Couldn't send the browser notification: " + error.message + ". Weather update: " + body);
         }
       }
       function hideSuggestions() {
