@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0F1115">
+  <meta name="description" content="SkyWise brings live weather, air-quality insights, detailed forecasts, and year-round weather trends into one clear dashboard.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://skywise-weather-fawn.vercel.app/">
+  <meta property="og:title" content="SkyWise — weather, at a glance">
+  <meta property="og:description" content="Live weather, air-quality insights, detailed forecasts, and year-round trends in one clear dashboard.">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://skywise-weather-fawn.vercel.app/">
   <title>SkyWise — weather, at a glance</title>
   <link rel="preconnect" href="https://cdn.meteocons.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -977,7 +984,10 @@
           <button class="trend-retry" id="trend-retry" type="button" hidden>Retry history</button>
         </section>
       </main>
-      <footer class="footer">Weather data: Open-Meteo</footer>
+      <footer class="footer">
+        Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+        · Weather icons by <a href="https://meteocons.com/" target="_blank" rel="noopener noreferrer">Meteocons</a>
+      </footer>
     </div>
   </div>
   <div class="notice" id="notice" role="alert" hidden></div>
@@ -1889,28 +1899,41 @@
       }
 
       function aggregateHistory(daily, range) {
-        const months = monthLabels.map((_, month) => ({
-          month,
-          year: null,
-          days: 0,
-          highs: [],
-          lows: [],
-          precipitation: [],
-          humidity: [],
-          wind: [],
-          sunnyCloudyDays: 0,
-          rainDays: 0
-        }));
+        const [startYear, startMonth] = range.start.slice(0, 7).split("-").map(Number);
+        const [endYear, endMonth] = range.end.slice(0, 7).split("-").map(Number);
+        const months = [];
+        let year = startYear;
+        let monthIndex = startMonth - 1;
+        while (year < endYear || (year === endYear && monthIndex < endMonth)) {
+          months.push({
+            month: monthIndex,
+            year,
+            key: year + "-" + String(monthIndex + 1).padStart(2, "0"),
+            days: 0,
+            highs: [],
+            lows: [],
+            precipitation: [],
+            humidity: [],
+            wind: [],
+            sunnyCloudyDays: 0,
+            rainDays: 0
+          });
+          monthIndex += 1;
+          if (monthIndex === 12) {
+            monthIndex = 0;
+            year += 1;
+          }
+        }
+        const monthsByKey = new Map(months.map((month) => [month.key, month]));
         const isRainCode = (code) =>
           (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
 
         daily.time.forEach((date, index) => {
           if (date < range.start || date > range.end) return;
-          const monthIndex = Number(date.slice(5, 7)) - 1;
-          const month = months[monthIndex];
+          const month = monthsByKey.get(date.slice(0, 7));
+          if (!month) return;
           const code = daily.weather_code[index];
           const precipitation = daily.precipitation_sum[index];
-          month.year = Number(date.slice(0, 4));
           month.days += 1;
           month.highs.push(daily.temperature_2m_max[index]);
           month.lows.push(daily.temperature_2m_min[index]);
@@ -1925,7 +1948,6 @@
         });
         return months.map((month) => ({
           ...month,
-          key: month.year ? month.year + "-" + String(month.month + 1).padStart(2, "0") : "",
           averageHigh: average(month.highs),
           averageLow: average(month.lows),
           precipitationTotal: month.precipitation.reduce((total, value) => total + (Number.isFinite(value) ? value : 0), 0),
@@ -2047,7 +2069,7 @@
         }
         historyChart = new Chart(context, {
           type: "line",
-          data: { labels: monthLabels, datasets },
+          data: { labels: historyMonths.map((month) => monthLabels[month.month]), datasets },
           options: {
             responsive: true,
             maintainAspectRatio: false,
