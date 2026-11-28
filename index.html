@@ -979,6 +979,7 @@
       let location = { latitude: 28.6139, longitude: 77.209, name: "New Delhi", country: "India" };
       let activeRequest = 0;
       let searchTimer;
+      let placeSearchRequestId = 0;
       let favorites = [];
       let temperatureUnit = "C";
       let latestWeather = null;
@@ -1332,8 +1333,15 @@
         }
       }
       function hideSuggestions() {
-        $("#suggestions").hidden = true;
-        $("#suggestions").replaceChildren();
+        window.clearTimeout(searchTimer);
+        placeSearchRequestId += 1;
+        $("#city-search").removeAttribute("aria-busy");
+        clearPlaceSuggestionList();
+      }
+      function clearPlaceSuggestionList() {
+        const container = $("#suggestions");
+        container.hidden = true;
+        container.replaceChildren();
       }
       async function getJson(url) {
         const response = await fetch(url);
@@ -2063,10 +2071,68 @@
         });
       }
 
+      function normalizePlaceName(value) {
+        return String(value || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}]+/gu, " ")
+          .trim();
+      }
+      function splitPlaceQuery(query) {
+        const [name, ...hints] = query.split(",").map((part) => part.trim()).filter(Boolean);
+        return { name: name || query.trim(), hints };
+      }
       async function searchPlaces(query) {
-        const params = new URLSearchParams({ name: query, count: "5", language: "en", format: "json" });
+        const { name, hints } = splitPlaceQuery(query);
+        const params = new URLSearchParams({ name, count: "10", language: "en", format: "json" });
         const data = await getJson("https://geocoding-api.open-meteo.com/v1/search?" + params.toString());
-        return data.results || [];
+        const results = Array.isArray(data.results) ? data.results : [];
+        const validResults = results.filter((place) =>
+          place &&
+          typeof place.name === "string" &&
+          Number.isFinite(Number(place.latitude)) &&
+          Number.isFinite(Number(place.longitude)) &&
+          Math.abs(Number(place.latitude)) <= 90 &&
+          Math.abs(Number(place.longitude)) <= 180
+        );
+        const matchingHints = hints.length
+          ? validResults.filter((place) => {
+            const details = [place.admin1, place.admin2, place.country, place.country_code]
+              .map(normalizePlaceName)
+              .filter(Boolean);
+            return hints.every((hint) => {
+              const normalizedHint = normalizePlaceName(hint);
+              return details.some((detail) => detail.includes(normalizedHint));
+            });
+          })
+          : validResults;
+        const places = matchingHints.length ? matchingHints : validResults;
+        const normalizedQuery = normalizePlaceName(name);
+        return places
+          .map((place, index) => ({ place, index }))
+          .sort((a, b) => {
+            const score = (place) => {
+              const candidate = normalizePlaceName(place.name);
+              if (candidate === normalizedQuery) return 0;
+              if (candidate.startsWith(normalizedQuery)) return 1;
+              if (candidate.includes(normalizedQuery)) return 2;
+              return 3;
+            };
+            return score(a.place) - score(b.place) || a.index - b.index;
+          })
+          .map(({ place }) => place);
+      }
+      function isExactPlaceMatch(query, place) {
+        const { name, hints } = splitPlaceQuery(query);
+        if (normalizePlaceName(name) !== normalizePlaceName(place.name)) return false;
+        const details = [place.admin1, place.admin2, place.country, place.country_code]
+          .map(normalizePlaceName)
+          .filter(Boolean);
+        return hints.every((hint) => {
+          const normalizedHint = normalizePlaceName(hint);
+          return details.some((detail) => detail.includes(normalizedHint));
+        });
       }
       function placeLabel(place) {
         return [place.name, place.admin1, place.country].filter((part, index, list) => part && list.indexOf(part) === index).join(", ");
@@ -2106,11 +2172,16 @@
           showNotice("Type at least two letters to search for a place.");
           return;
         }
+        window.clearTimeout(searchTimer);
+        const requestId = ++placeSearchRequestId;
+        clearPlaceSuggestionList();
+        $("#city-search").setAttribute("aria-busy", "true");
         const button = $("#locate-button");
         button.disabled = true;
         try {
           const places = await searchPlaces(query);
-          if (places.length === 1) {
+          if (requestId !== placeSearchRequestId || $("#city-search").value.trim() !== query) return;
+          if (places.length === 1 && isExactPlaceMatch(query, places[0])) {
             $("#city-search").value = "";
             hideSuggestions();
             loadWeather({ latitude: places[0].latitude, longitude: places[0].longitude, name: places[0].name, country: places[0].country }, true);
@@ -2119,25 +2190,33 @@
             if (!places.length) showNotice("No matching places found. Try another spelling.");
           }
         } catch (error) {
-          showNotice(error.message || "Couldn't search for that place.");
+          if (requestId === placeSearchRequestId) showNotice(error.message || "Couldn't search for that place.");
         } finally {
+          if (requestId === placeSearchRequestId) $("#city-search").removeAttribute("aria-busy");
           button.disabled = false;
         }
       });
 
       $("#city-search").addEventListener("input", () => {
         window.clearTimeout(searchTimer);
+        const requestId = ++placeSearchRequestId;
         const query = $("#city-search").value.trim();
-        if (query.length < 3) {
+        if (query.length < 2) {
           hideSuggestions();
           return;
         }
+        clearPlaceSuggestionList();
+        $("#city-search").setAttribute("aria-busy", "true");
         searchTimer = window.setTimeout(async () => {
           try {
             const places = await searchPlaces(query);
-            showPlaceResults(places);
+            if (requestId === placeSearchRequestId && $("#city-search").value.trim() === query) {
+              showPlaceResults(places);
+            }
           } catch (error) {
-            showNotice(error.message || "Couldn't search for that place.");
+            if (requestId === placeSearchRequestId) showNotice(error.message || "Couldn't search for that place.");
+          } finally {
+            if (requestId === placeSearchRequestId) $("#city-search").removeAttribute("aria-busy");
           }
         }, 350);
       });
