@@ -118,7 +118,7 @@
     }
     .search input::placeholder { color: var(--text-muted); }
     .search input:focus { border-color: rgba(46,196,182,.55); box-shadow: 0 0 0 3px rgba(46,196,182,.08); }
-    .icon-button, .location-button, .profile-button {
+    .icon-button, .location-button {
       display: inline-flex;
       min-width: 42px;
       height: 42px;
@@ -132,14 +132,14 @@
       color: var(--soft);
       transition: border-color .2s, background .2s, transform .2s;
     }
-    .icon-button:hover, .location-button:hover, .profile-button:hover { transform: translateY(-1px); border-color: #3a404d; background: #20242d; }
-    .icon-button svg, .location-button svg, .profile-button svg { width: 18px; height: 18px; }
+    .icon-button:hover, .location-button:hover { transform: translateY(-1px); border-color: #3a404d; background: #20242d; }
+    .icon-button svg, .location-button svg { width: 18px; height: 18px; }
     .icon-button { padding: 0; }
     .location-button { width: 42px; padding: 0; border-radius: 50%; }
     .location-button svg { color: var(--accent-cyan); }
     .notification-button { position: relative; width: 42px; }
     .notification-button::after { position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border: 1px solid var(--bg-card); border-radius: 50%; background: #ff9e2c; content: ""; }
-    .profile-button { width: 42px; padding: 0; border-radius: 50%; background: linear-gradient(145deg,#424958,#252a34); color: #fff; font-size: 12px; font-weight: 800; }
+    .brand-wordmark { padding: 0 4px 0 8px; color: var(--text-primary); font-size: 15px; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; }
     button:disabled { cursor: wait; opacity: .65; }
     .unit-toggle { display: inline-flex; height: 36px; padding: 3px; border: 1px solid var(--border); border-radius: 12px; background: rgba(15,17,21,.54); }
     .unit-toggle button { min-width: 39px; padding: 0 9px; border: 0; border-radius: 9px; background: transparent; color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -344,9 +344,9 @@
       .search { width: auto; min-width: 0; flex: 1 1 calc(100% - 44px); }
       .search input { height: 40px; }
       .location-button { width: 38px; min-width: 38px; height: 38px; padding: 0; }
-      .icon-button, .notification-button, .profile-button { width: 38px; min-width: 38px; height: 38px; }
+      .icon-button, .notification-button { width: 38px; min-width: 38px; height: 38px; }
       .favorite-label { display: none; }
-      .profile-button { font-size: 10px; }
+      .brand-wordmark { font-size: 13px; }
       .unit-toggle { height: 36px; }
       .unit-toggle button { min-width: 34px; padding: 0 6px; }
       .favorites-strip { margin-bottom: 12px; }
@@ -498,7 +498,7 @@
           <button class="icon-button notification-button" id="notification-button" type="button" aria-label="Weather notifications" title="Weather notifications">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
           </button>
-          <button class="profile-button" type="button" aria-label="SkyWise profile" title="SkyWise">SW</button>
+          <span class="brand-wordmark" aria-label="SkyWise">SkyWise</span>
         </div>
       </header>
 
