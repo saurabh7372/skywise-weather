@@ -83,6 +83,11 @@
     .side-nav, .sidebar-bottom { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .side-nav { flex: 1; }
     .sidebar-bottom { margin-top: auto; }
+    .theme-menu { position: fixed; bottom: 16px; left: 76px; z-index: 30; width: 158px; padding: 8px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card); box-shadow: 0 16px 36px rgba(0,0,0,.24); }
+    .theme-menu-title { margin: 3px 8px 7px; color: var(--text-muted); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .theme-option { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 8px; border: 0; border-radius: 9px; background: transparent; color: var(--soft); font-size: 10px; text-align: left; }
+    .theme-option:hover, .theme-option[aria-pressed="true"] { background: rgba(46,196,182,.12); color: var(--text-primary); }
+    .theme-option[aria-pressed="true"]::after { color: var(--accent-cyan); content: "✓"; font-weight: 800; }
     .nav-link, .sidebar-action {
       display: grid;
       width: 42px;
@@ -417,6 +422,7 @@
       .app-shell { grid-template-columns: 58px minmax(0,1fr); }
       .sidebar { padding-right: 7px; padding-left: 7px; }
       .sidebar-brand, .nav-link, .sidebar-action { width: 40px; height: 40px; }
+      .theme-menu { left: 66px; }
       .dashboard-grid { grid-template-columns: minmax(0,1fr); }
       .left-column, .right-column { gap: 14px; }
       .today-week-content { grid-template-columns: minmax(0,7fr) minmax(125px,3fr); }
@@ -541,6 +547,7 @@
         background: rgba(15,17,21,.96);
         backdrop-filter: blur(16px);
       }
+      .theme-menu { bottom: calc(70px + env(safe-area-inset-bottom)); left: 10px; }
       .sidebar-brand, .nav-link, .sidebar-action { width: 40px; height: 40px; }
       .side-nav, .sidebar-bottom { flex-direction: row; align-items: center; gap: clamp(4px,2vw,10px); }
       .side-nav { flex: 1; justify-content: space-evenly; }
@@ -551,6 +558,67 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-main: #f3f5f8;
+      --bg-card: #ffffff;
+      --bg-subcard: #f4f6f9;
+      --text-primary: #18212f;
+      --text-muted: #687386;
+      --border: #dce2ea;
+      --soft: #465266;
+      --night: var(--bg-main);
+      --panel: var(--bg-card);
+      --line: var(--border);
+      --mint-dark: #e2f5f1;
+    }
+    html[data-theme="light"] body { background: radial-gradient(ellipse at 86% 0%,rgba(255,158,44,.08),transparent 28rem),var(--bg-main); }
+    html[data-theme="light"] .sidebar { background: rgba(255,255,255,.94); }
+    html[data-theme="light"] .nav-link, html[data-theme="light"] .sidebar-action { color: #697386; }
+    html[data-theme="light"] .nav-link[aria-current="page"] { color: #8a5700; }
+    html[data-theme="light"] .icon-button:hover, html[data-theme="light"] .location-button:hover { border-color: #c5ceda; background: #edf1f6; }
+    html[data-theme="light"] .unit-toggle { background: #e9edf3; }
+    html[data-theme="light"] .suggestions { background: #fff; box-shadow: 0 18px 40px rgba(30,42,58,.16); }
+    html[data-theme="light"] .bento-card, html[data-theme="light"] .card { box-shadow: 0 10px 30px rgba(35,48,66,.07); }
+    html[data-theme="light"] .hero.bento-card, html[data-theme="light"] .hero[data-sky^="rain-"], html[data-theme="light"] .hero[data-sky^="storm-"], html[data-theme="light"] .hero[data-sky^="snow-"], html[data-theme="light"] .hero[data-sky^="fog-"], html[data-theme="light"] .hero[data-sky^="cloudy-"] {
+      border-color: #e1e6ed;
+      background: radial-gradient(ellipse at 92% 10%,rgba(255,158,44,.11),transparent 15rem),radial-gradient(ellipse at 0% 100%,rgba(46,196,182,.08),transparent 18rem),#fff;
+    }
+    html[data-theme="light"] .location-pill { border-color: rgba(24,33,47,.09); background: rgba(24,33,47,.035); }
+    html[data-theme="light"] .hero-day { color: #8b5600; }
+    html[data-theme="light"] .updated-line { color: #687386; }
+    html[data-theme="light"] .loading-status { color: #465266; }
+    html[data-theme="light"] .hero-temperature sup, html[data-theme="light"] .tomorrow-temp { color: #9a5c00; }
+    html[data-theme="light"] .hour-point, html[data-theme="light"] .sun-mini { border-color: rgba(24,33,47,.07); }
+    html[data-theme="light"] .hour-point small, html[data-theme="light"] .forecast-rain { color: #087c78; }
+    html[data-theme="light"] .highlight-tile, html[data-theme="light"] .city-tile { border-color: #e0e5ec; }
+    html[data-theme="light"] .highlight-tile:hover, html[data-theme="light"] .city-tile:hover { background-color: #edf4f5; }
+    html[data-theme="light"] .sun-path-status, html[data-theme="light"] .visibility-status[data-level="good"] { color: #168055; }
+    html[data-theme="light"] .sun-arc-track, html[data-theme="light"] .sun-horizon { stroke: #cbd4df; }
+    html[data-theme="light"] .sun-path-times { border-color: #e1e6ed; }
+    html[data-theme="light"] .sun-time-item { border-color: #e1e6ed; background: linear-gradient(145deg,#fff,#f3f5f8); }
+    html[data-theme="light"] .sun-time-value { color: #334155; }
+    html[data-theme="light"] .compass-ring { fill: #f2f5f8; stroke: #cbd4df; }
+    html[data-theme="light"] .compass-tick { stroke: #758196; }
+    html[data-theme="light"] .compass-cardinal { fill: #5b6678; }
+    html[data-theme="light"] .compass-cardinal.north { fill: #9a5c00; }
+    html[data-theme="light"] .compass-center { fill: #fff; stroke: #cbd4df; }
+    html[data-theme="light"] .visibility-status[data-level="moderate"] { color: #8b6200; }
+    html[data-theme="light"] .visibility-status[data-level="low"] { color: #b64232; }
+    html[data-theme="light"] .visibility-track { background: #dce3e9; }
+    html[data-theme="light"] .moon-phase-name { color: #526078; }
+    html[data-theme="light"] .trend-tabs { background: #e9edf3; }
+    html[data-theme="light"] .trend-tab[aria-pressed="true"] { background: #dce5ed; color: #8a5700; }
+    html[data-theme="light"] .trend-chart-panel, html[data-theme="light"] .trend-overview { border-color: #e0e5ec; }
+    html[data-theme="light"] .trend-month-select { background: #fff; }
+    html[data-theme="light"] .trend-ring-track { stroke: #dfe5ec; }
+    html[data-theme="light"] .trend-summary-item { background: #fff; }
+    html[data-theme="light"] .aqi-card { background: linear-gradient(145deg,#fff,#f0f5f5); }
+    html[data-theme="light"] .aqi-pill { color: #087568; }
+    html[data-theme="light"] .notice { border-color: #f0d8b8; background: #fffaf3; box-shadow: 0 12px 40px rgba(35,48,66,.16); color: #704300; }
+    html[data-theme="light"] .notice-retry:hover { background: rgba(24,33,47,.06); }
+    html[data-theme="light"] .footer { color: #687386; }
+    html[data-theme="light"] .theme-menu { box-shadow: 0 16px 36px rgba(35,48,66,.16); }
   </style>
 </head>
 <body>
@@ -571,9 +639,17 @@
         </a>
       </nav>
       <div class="sidebar-bottom">
-        <button class="sidebar-action" id="theme-button" type="button" aria-label="Dark theme" title="Dark theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.3A8.5 8.5 0 0 1 8.7 3.5 8.7 8.7 0 1 0 20.5 15.3z"/></svg>
-        </button>
+        <div class="theme-control">
+          <button class="sidebar-action" id="theme-button" type="button" aria-label="Choose color theme" title="Choose color theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.3A8.5 8.5 0 0 1 8.7 3.5 8.7 8.7 0 1 0 20.5 15.3z"/></svg>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme options" hidden>
+            <p class="theme-menu-title">Appearance</p>
+            <button class="theme-option" type="button" data-theme-choice="system" aria-pressed="false">System</button>
+            <button class="theme-option" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button class="theme-option" type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+          </div>
+        </div>
       </div>
     </aside>
 
@@ -980,6 +1056,8 @@
       let activeRequest = 0;
       let searchTimer;
       let placeSearchRequestId = 0;
+      let themeMode = "dark";
+      const systemThemePreference = window.matchMedia("(prefers-color-scheme: light)");
       let favorites = [];
       let temperatureUnit = "C";
       let latestWeather = null;
@@ -1074,6 +1152,13 @@
       }
       function loadPreferences() {
         try {
+          const storedTheme = localStorage.getItem("skywise-theme-mode");
+          if (storedTheme === "dark" || storedTheme === "light" || storedTheme === "system") themeMode = storedTheme;
+        } catch (error) {
+          showNotice("Theme preference couldn't be loaded; using dark mode.");
+        }
+        applyTheme();
+        try {
           const storedUnit = localStorage.getItem("skywise-temperature-unit");
           if (storedUnit === "F") temperatureUnit = "F";
         } catch (error) {
@@ -1098,6 +1183,7 @@
       }
       function savePreferences() {
         try {
+          localStorage.setItem("skywise-theme-mode", themeMode);
           localStorage.setItem("skywise-temperature-unit", temperatureUnit);
           localStorage.setItem("skywise-favorite-cities", JSON.stringify(favorites));
           return true;
@@ -1105,6 +1191,26 @@
           showNotice("Your change works for this visit, but couldn't be saved in this browser.");
           return false;
         }
+      }
+      function effectiveTheme(mode = themeMode) {
+        return mode === "system" ? (systemThemePreference.matches ? "light" : "dark") : mode;
+      }
+      function applyTheme() {
+        const selectedTheme = effectiveTheme();
+        document.documentElement.dataset.themeMode = themeMode;
+        document.documentElement.dataset.theme = selectedTheme;
+        document.querySelector('meta[name="theme-color"]').content = selectedTheme === "light" ? "#f3f5f8" : "#0F1115";
+        const button = $("#theme-button");
+        button.setAttribute("aria-label", "Choose color theme. Current: " + themeMode);
+        button.title = "Color theme: " + themeMode;
+        document.querySelectorAll("[data-theme-choice]").forEach((option) => {
+          option.setAttribute("aria-pressed", String(option.dataset.themeChoice === themeMode));
+        });
+        if (historyMonths.length) renderTrendChart();
+      }
+      function closeThemeMenu() {
+        $("#theme-menu").hidden = true;
+        $("#theme-button").setAttribute("aria-expanded", "false");
       }
       function updateUnitButtons() {
         $("#unit-c").setAttribute("aria-pressed", String(temperatureUnit === "C"));
@@ -1870,6 +1976,9 @@
         const canvas = $("#trend-chart");
         const context = canvas.getContext("2d");
         const temperature = selectedTrend === "temperature";
+        const lightTheme = document.documentElement.dataset.theme === "light";
+        const chartText = lightTheme ? "#465266" : "#b9c1cf";
+        const chartMuted = lightTheme ? "#687386" : "#8e95a5";
         const metric = {
           temperature: { label: "Temperature", unit: "°" + temperatureUnit },
           precipitation: { label: "Precipitation", unit: "mm" },
@@ -1949,14 +2058,14 @@
                 display: temperature,
                 position: "top",
                 align: "start",
-                labels: { color: "#b9c1cf", usePointStyle: true, boxWidth: 7, boxHeight: 7, padding: 16, font: { size: 9 } }
+                labels: { color: chartText, usePointStyle: true, boxWidth: 7, boxHeight: 7, padding: 16, font: { size: 9 } }
               },
               tooltip: {
-                backgroundColor: "#11151c",
-                borderColor: "#343b47",
+                backgroundColor: lightTheme ? "#ffffff" : "#11151c",
+                borderColor: lightTheme ? "#dce2ea" : "#343b47",
                 borderWidth: 1,
-                titleColor: "#fff",
-                bodyColor: "#cbd2de",
+                titleColor: lightTheme ? "#18212f" : "#fff",
+                bodyColor: lightTheme ? "#465266" : "#cbd2de",
                 padding: 10,
                 callbacks: {
                   title(items) {
@@ -1972,14 +2081,14 @@
             scales: {
               x: {
                 grid: { display: false },
-                ticks: { color: "#8e95a5", maxRotation: 0, font: { size: 8 } },
+                ticks: { color: chartMuted, maxRotation: 0, font: { size: 8 } },
                 border: { display: false }
               },
               y: {
-                title: { display: true, text: metric.unit, color: "#8e95a5", font: { size: 8 } },
-                grid: { color: "rgba(255,255,255,.06)" },
+                title: { display: true, text: metric.unit, color: chartMuted, font: { size: 8 } },
+                grid: { color: lightTheme ? "rgba(24,33,47,.1)" : "rgba(255,255,255,.06)" },
                 ticks: {
-                  color: "#8e95a5",
+                  color: chartMuted,
                   font: { size: 8 },
                   callback: (value) => safeNumber(Number(value), selectedTrend === "precipitation" ? 1 : 0)
                 },
@@ -2273,7 +2382,33 @@
       });
       $("#favorite-toggle").addEventListener("click", addCurrentFavorite);
       $("#refresh-button").addEventListener("click", () => loadWeather(location));
-      $("#theme-button").addEventListener("click", () => showNotice("Dark mode is enabled."));
+      $("#theme-button").addEventListener("click", () => {
+        const themeMenu = $("#theme-menu");
+        themeMenu.hidden = !themeMenu.hidden;
+        $("#theme-button").setAttribute("aria-expanded", String(!themeMenu.hidden));
+      });
+      $("#theme-menu").addEventListener("click", (event) => {
+        const option = event.target.closest("[data-theme-choice]");
+        if (!option) return;
+        themeMode = option.dataset.themeChoice;
+        applyTheme();
+        closeThemeMenu();
+        if (savePreferences()) {
+          showNotice(themeMode === "system" ? "Using your device's appearance setting." : themeMode + " theme enabled.");
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".theme-control")) closeThemeMenu();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !$("#theme-menu").hidden) {
+          closeThemeMenu();
+          $("#theme-button").focus();
+        }
+      });
+      systemThemePreference.addEventListener("change", () => {
+        if (themeMode === "system") applyTheme();
+      });
       $("#saved-cities-nav").addEventListener("click", (event) => {
         if (!favorites.length) {
           event.preventDefault();
